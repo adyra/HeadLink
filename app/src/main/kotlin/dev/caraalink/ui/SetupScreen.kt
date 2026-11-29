@@ -1,7 +1,5 @@
 package dev.caraalink.ui
 
-import androidx.compose.ui.graphics.Color
-import dev.caraalink.ui.theme.Dash
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -110,7 +108,7 @@ fun SetupScreen(onDone: () -> Unit, onOpenNearby: () -> Unit) {
         requested = true
     }
 
-    Surface(Modifier.fillMaxSize().dashGlow(Dash.GlowIdle), color = Color.Transparent, contentColor = Dash.Text) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onSurface) {
         Column(Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState())) {
             BrandBar()
             Column(Modifier.padding(horizontal = 24.dp)) {
@@ -148,7 +146,10 @@ fun SetupScreen(onDone: () -> Unit, onOpenNearby: () -> Unit) {
                     }
                 }
                 StepCard(4, step, R.string.setup_car_title, R.string.setup_car_body) {
-                    TextButton(onClick = onOpenNearby) { Text(stringResource(R.string.home_connect_wireless)) }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        GlowButton(stringResource(R.string.home_connect_wirelessly), { connectWirelessly(context) })
+                        TextButton(onClick = onOpenNearby) { Text(stringResource(R.string.home_other_cars)) }
+                    }
                 }
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SendLogsLink() }
                 Spacer(Modifier.height(24.dp))
@@ -165,8 +166,8 @@ private fun StepCard(number: Int, current: Int, title: Int, body: Int, action: (
     val active = number == current
     Card(
         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-        colors = CardDefaults.cardColors(containerColor = if (active) colors.surfaceContainerHigh else colors.surfaceContainerLow),
-        border = if (active) BorderStroke(1.5.dp, colors.primary) else null,
+        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainer),
+        border = BorderStroke(if (active) 1.5.dp else 1.dp, if (active) colors.primary else colors.outlineVariant),
     ) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(

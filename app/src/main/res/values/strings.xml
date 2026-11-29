@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">AA Bridge</string>
+    <string name="app_name" translatable="false">DriveCast</string>
 
     <string name="car_waiting_title">Start Android Auto on your phone</string>
     <string name="car_waiting_body">Open Android Auto, tap ⋮, then Start head unit server.</string>
@@ -17,10 +17,10 @@
     <string name="notif_not_responding_title">Android Auto isn\'t responding</string>
     <string name="notif_not_responding_text">Tap, then ⋮ → Stop head unit server, then Start head unit server.</string>
     <string name="notif_open_aa">Open Android Auto</string>
-    <string name="home_ready_title">Ready to drive</string>
-    <string name="home_ready_body">Plug into the car, or go wireless.</string>
+    <string name="home_ready_title">Ready to connect</string>
+    <string name="home_ready_body">Connect wirelessly, or plug in the USB cable.</string>
     <string name="home_connect_wireless">Connect without a cable</string>
-    <string name="home_searching_body">Looking for your car… Keep the car screen on.</string>
+    <string name="home_searching_body">Keep the car screen on its phone-link page.</string>
     <string name="home_use_another_car">Use another car</string>
     <string name="home_connecting_title">Connecting…</string>
     <string name="home_connecting_body">Android Auto will appear on your car screen.</string>
@@ -31,12 +31,12 @@
     <string name="home_choose_car">Choose another car</string>
     <string name="home_found_nearby">Found %1$s nearby</string>
     <string name="home_wifi_off_title">Turn on Wi-Fi</string>
-    <string name="home_wifi_off_body">AA Bridge needs Wi-Fi on to reach your car. You don\'t have to join a network.</string>
+    <string name="home_wifi_off_body">DriveCast needs Wi-Fi on to reach your car. You don\'t have to join a network.</string>
     <string name="home_wifi_settings">Wi-Fi settings</string>
     <string name="home_disconnect">Disconnect</string>
     <string name="home_send_logs">Send logs</string>
-    <string name="home_needs_tap_title">Start Android Auto</string>
-    <string name="home_needs_tap_body">Its server is off. One tap fixes it.</string>
+    <string name="home_needs_tap_title">Android Auto is off</string>
+    <string name="home_needs_tap_body">This happens after the phone restarts.</string>
     <string name="home_connected_title">Connected</string>
     <string name="home_connected_body">Android Auto is on your car screen.</string>
     <string name="row_server">Android Auto server</string>
@@ -59,14 +59,17 @@
     <string name="setup_server_title">Start Android Auto\'s server</string>
     <string name="setup_server_body">Tap ⋮, then Start head unit server.</string>
     <string name="setup_car_title">Connect to your car</string>
-    <string name="setup_car_body">Plug in, then choose AA Bridge and Always. Or connect without a cable.</string>
+    <string name="setup_car_body">Plug in, then choose DriveCast and Always. Or connect without a cable.</string>
     <string name="nearby_title">Nearby cars</string>
+    <string name="hotspot_car_name">Car on my phone\'s hotspot</string>
+    <string name="hotspot_car_note">For car screens that join a Wi-Fi network (Suzuki XL7)</string>
+    <string name="hotspot_hint">Turn on this phone\'s hotspot, join it from the car\'s Wi-Fi settings, open EasyConnection on the car screen, then tap above.</string>
     <string name="nearby_looking">Looking for your car…</string>
     <string name="nearby_tap">Tap to connect</string>
     <string name="nearby_your_car">Your car</string>
     <string name="nearby_hint">Not listed? Make sure the car screen is on and showing the phone-link page.</string>
     <string name="nearby_permission_title">Allow Nearby devices</string>
-    <string name="nearby_permission_body">AA Bridge needs Nearby devices to find your car.</string>
+    <string name="nearby_permission_body">DriveCast needs Nearby devices to find your car.</string>
     <string name="settings_wireless_car">Wireless car</string>
     <string name="settings_forget">Forget</string>
     <string name="settings_updates">Check for updates</string>
@@ -77,12 +80,12 @@
     <string name="help_tap_q">Android Auto needs a tap</string>
     <string name="help_tap_a">Android Auto\'s server stops when your phone restarts. Tap the notification, then ⋮ → Start head unit server.</string>
     <string name="help_ask_q">My phone asks which app to open</string>
-    <string name="help_ask_a">Choose AA Bridge, then Always. It won\'t ask again.</string>
+    <string name="help_ask_a">Choose DriveCast, then Always. It won\'t ask again.</string>
     <string name="help_setup_again">Run setup again</string>
-    <string name="made_by">Made by Ali Morgan</string>
-    <string name="about_credit">Based on CarAALink by JObersi10</string>
+    <string name="made_by">Based on AA Bridge by Ali Morgan</string>
+    <string name="about_credit">and CarAALink by JObersi10</string>
     <string name="about_license">Free and open source, GPL-3.0</string>
-    <string name="about_source">Source code</string>
+    <string name="about_source">Original source code (AA Bridge)</string>
     <string name="fgs_channel">Car connection</string>
     <string name="fgs_connecting">Connecting to your car…</string>
     <string name="fgs_connected">Connected to your car</string>
@@ -90,7 +93,7 @@
     <string name="fgs_stop">Stop</string>
     <string name="fgs_connected_wireless">Connected wirelessly to %1$s</string>
     <string name="fgs_reconnecting_wireless">Reconnecting to %1$s…</string>
-    <string name="wireless_open_to_reconnect">Open AA Bridge to reconnect to %1$s</string>
+    <string name="wireless_open_to_reconnect">Open DriveCast to reconnect to %1$s</string>
     <string name="ring_ready">Ready</string>
     <string name="ring_searching">Searching</string>
     <string name="ring_connecting">Connecting</string>
@@ -104,18 +107,34 @@
     <string name="link_wireless_short">Wireless</string>
     <string name="link_cable_short">Cable</string>
 
-    <!-- Support ask: Arabic on every phone, so these have no translations. -->
-    <string name="support_if_helped" translatable="false">لو الابلكيشن ساعدك واستفدت بيه</string>
-    <string name="support_popup_body" translatable="false">أنا علي، اللي عامل AA Bridge، وهيفضل مجاني. تقدر تدعمه بتمن فنجان قهوة، مثلاً 50 أو 100 جنيه، أو بأي مبلغ يريحك. ومفيش أي إلزام، ودعوة حلوة منك تفرق معايا زيها زي أي مبلغ.</string>
-    <string name="support_action" translatable="false">ادعم AA Bridge</string>
-    <string name="support_not_now" translatable="false">مش دلوقتي</string>
-    <string name="support_already" translatable="false">دعمت قبل كده</string>
-    <string name="support_thanks" translatable="false">شكرًا إنك دعمت AA Bridge.</string>
-    <string name="support_banner" translatable="false">لو الابلكيشن ساعدك، ادعمه بتمن فنجان قهوة</string>
-    <string name="support_instapay" translatable="false">InstaPay (داخل مصر)</string>
-    <string name="support_paypal" translatable="false">PayPal (خارج مصر)</string>
-    <string name="support_not_in_egypt" translatable="false">مش في مصر؟</string>
-    <string name="support_in_egypt" translatable="false">في مصر؟</string>
-    <string name="car_support_line" translatable="false">ادعمه بتمن فنجان قهوة، مثلاً 50 أو 100 جنيه</string>
-    <string name="car_support_open_aa" translatable="false">افتح Android Auto</string>
+
+    <!-- Redesigned Home and Settings -->
+    <string name="version_label">Version %1$s</string>
+    <string name="home_connect_wirelessly">Connect wirelessly</string>
+    <string name="home_cable_hint">Using a cable? Plug it in and DriveCast starts by itself.</string>
+    <string name="home_other_cars">Other wireless cars</string>
+    <string name="home_cancel">Cancel</string>
+    <string name="home_searching_title">Looking for your car…</string>
+    <string name="home_connected_close">You can close this app. It keeps running in the background.</string>
+    <string name="home_cable_disconnect">Unplug the cable to disconnect.</string>
+    <string name="home_hotspot_not_found_body">Check that the phone hotspot is on, the car is joined to it, and EasyConnection is open on the car screen.</string>
+    <string name="fix_title">How to fix</string>
+    <string name="fix_step1">Tap Open Android Auto below</string>
+    <string name="fix_step2">Tap ⋮ at the top right</string>
+    <string name="fix_step3">Tap Start head unit server</string>
+    <string name="fix_step4">Come back to DriveCast</string>
+    <string name="check_aa_ready">Android Auto ready</string>
+    <string name="check_aa_off">Android Auto is off</string>
+    <string name="check_hotspot_on">Phone hotspot on</string>
+    <string name="check_hotspot_off">Phone hotspot off</string>
+    <string name="check_hotspot_off_detail">Needed for wireless</string>
+    <string name="check_car_none">Car not connected yet</string>
+    <string name="check_car_cable">Connected by cable</string>
+    <string name="check_car_wireless">Connected wirelessly</string>
+    <string name="settings_section_car">Your car</string>
+    <string name="settings_no_car">No car saved yet</string>
+    <string name="settings_no_car_detail">Connect wirelessly once and it\'s saved here.</string>
+    <string name="settings_section_help">Help</string>
+    <string name="settings_help_row">Help and troubleshooting</string>
+    <string name="settings_section_app">App</string>
 </resources>

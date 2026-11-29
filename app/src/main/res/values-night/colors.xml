@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="caraalink_background">#111417</color>
+    <color name="caraalink_primary">#6FD3BC</color>
+    <color name="caraalink_primary_dark">#12443A</color>
+    <color name="caraalink_text_primary">#E6E8EB</color>
+    <color name="caraalink_text_secondary">#9CA4AD</color>
+</resources>

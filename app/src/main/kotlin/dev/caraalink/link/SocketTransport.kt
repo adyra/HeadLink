@@ -145,7 +145,12 @@ class SocketTransport(
 
     companion object {
         /** The car only reaches us over Wi-Fi Direct; anyone on the phone's other networks is refused. */
-        internal fun acceptsInterface(name: String?): Boolean = name?.startsWith("p2p") == true
+        internal fun acceptsInterface(name: String?): Boolean =
+            name?.startsWith("p2p") == true || (name != null && name in extraInterfaces)
+
+        /** Hotspot interfaces the car may reach us on; set only while hotspot mode is looking or connected. */
+        @Volatile
+        var extraInterfaces: Set<String> = emptySet()
 
         const val PXC_PORT = 10922
         val PORTS = listOf(PXC_PORT, 10921, 10920)

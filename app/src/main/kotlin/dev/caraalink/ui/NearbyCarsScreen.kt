@@ -49,6 +49,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.caraalink.R
 import dev.caraalink.diagnostics.DiagnosticLogger
 import dev.caraalink.settings.AppSettings
+import dev.caraalink.wireless.HotspotLink
 import dev.caraalink.wireless.NearbyDevice
 import dev.caraalink.wireless.WirelessLink
 import dev.caraalink.wireless.listOrder
@@ -93,7 +94,7 @@ fun NearbyCarsScreen(onBack: () -> Unit, onConnecting: () -> Unit) {
                 override fun onPeers(found: List<NearbyDevice>) {
                     if (connecting == null) peers = listOrder(found, remembered)
                 }
-                override fun onCarReachable(host: String, local: InetAddress?) {}
+                override fun onCarReachable(host: String, local: InetAddress?, helloPorts: List<Int>) {}
                 override fun onGroupLost() {}
                 override fun onWifiOff() { wifiOn = false }
             })
@@ -104,6 +105,31 @@ fun NearbyCarsScreen(onBack: () -> Unit, onConnecting: () -> Unit) {
 
     SubScreen(stringResource(R.string.nearby_title), onBack) {
         Column(Modifier.padding(horizontal = 16.dp)) {
+            // Cars that join the phone's hotspot (no Wi-Fi Direct), e.g. Suzuki XL7.
+            val hotspotRemembered = HotspotLink.isHotspot(remembered?.address)
+            val hotspotName = stringResource(R.string.hotspot_car_name)
+            NearbyRow(
+                NearbyDevice(hotspotName, HotspotLink.ADDRESS, isCar = true),
+                stringResource(
+                    when {
+                        connecting == HotspotLink.ADDRESS -> R.string.home_connecting_title
+                        hotspotRemembered -> R.string.nearby_your_car
+                        else -> R.string.hotspot_car_note
+                    },
+                ),
+                glow = hotspotRemembered,
+                enabled = connecting == null,
+            ) {
+                connecting = HotspotLink.ADDRESS
+                startWireless(context, HotspotLink.ADDRESS, hotspotName)
+                onConnecting()
+            }
+            Text(
+                stringResource(R.string.hotspot_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
             when {
                 !granted -> NoticeCard(
                     title = stringResource(R.string.nearby_permission_title),

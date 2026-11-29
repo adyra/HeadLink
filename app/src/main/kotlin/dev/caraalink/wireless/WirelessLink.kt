@@ -30,10 +30,11 @@ class WirelessLink(
     private val context: Context,
     private val logger: DiagnosticLogger,
     private val listener: Listener,
-) {
+) : CarFinder {
     interface Listener {
         fun onPeers(peers: List<NearbyDevice>)
-        fun onCarReachable(host: String, local: InetAddress?)
+        /** [helloPorts] are tried in order; the first that gets an answer and a connect-back wins. */
+        fun onCarReachable(host: String, local: InetAddress?, helloPorts: List<Int>)
         fun onGroupLost()
         fun onWifiOff()
     }
@@ -85,13 +86,13 @@ class WirelessLink(
     }
 
     /** Scans now and again every 8 s until [connect] or [close]. */
-    fun scan() {
+    override fun scan() {
         if (scanning || closed) return
         scanning = true
         rescan.run()
     }
 
-    fun connect(address: String) {
+    override fun connect(address: String) {
         stopScanning()
         val device = seen[address]
         val config = WifiP2pConfig().apply {
@@ -103,11 +104,11 @@ class WirelessLink(
         manager.connect(channel, config, logged("connect"))
     }
 
-    fun disconnect() {
+    override fun disconnect() {
         manager.removeGroup(channel, logged("disconnect"))
     }
 
-    fun close() {
+    override fun close() {
         if (closed) return
         closed = true
         stopScanning()
@@ -138,7 +139,7 @@ class WirelessLink(
             groupFormed = true
             logger.log("group formed: phoneIsOwner=${info.isGroupOwner} owner=${info.groupOwnerAddress?.hostAddress}")
             val owner = info.groupOwnerAddress?.hostAddress
-            if (!info.isGroupOwner && owner != null) listener.onCarReachable(owner, p2pAddress()) else findCarByMdns()
+            if (!info.isGroupOwner && owner != null) listener.onCarReachable(owner, p2pAddress(), listOf(CarHello.PORT)) else findCarByMdns()
         } else if (groupFormed) {
             groupFormed = false
             stopNsd()
@@ -167,7 +168,7 @@ class WirelessLink(
                         logger.log("mDNS: '${s.serviceName}' at $host:${s.port}")
                         if (!reported && !closed) {
                             reported = true
-                            main.post { listener.onCarReachable(host, p2pAddress()) }
+                            main.post { listener.onCarReachable(host, p2pAddress(), listOf(s.port, CarHello.PORT).distinct()) }
                         }
                     }
                 })
