@@ -30,8 +30,10 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
 
     fun log(line: String) = write(context, System.currentTimeMillis(), "[$tag] $line")
 
-    /** Logs [bytes] as a classic hex+ASCII dump, [direction] e.g. "RX"/"TX". */
-    fun logBytes(direction: String, bytes: ByteArray, length: Int) {
+    /** Logs [bytes] as a classic hex+ASCII dump, [direction] e.g. "RX"/"TX". The car's secrets are blanked as `*`. */
+    fun logBytes(direction: String, raw: ByteArray, length: Int) {
+        val ranges = LogRedactor.secretRanges(raw, length)
+        val bytes = if (ranges.isEmpty()) raw else raw.copyOf(length).also { copy -> ranges.forEach { r -> r.forEach { copy[it] = '*'.code.toByte() } } }
         val hex = StringBuilder()
         val ascii = StringBuilder()
         for (i in 0 until length) {
@@ -51,13 +53,21 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
         val uri: Uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",
-            file,
+            redactedCopy(file),
         )
         return Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
+    }
+
+    /** A copy of [file] with the car's secrets hidden (see [LogRedactor]), for anything that leaves the app. */
+    private fun redactedCopy(file: File): File {
+        val dir = File(context.cacheDir, "reports").apply { mkdirs() }
+        val copy = File(dir, file.name)
+        copy.bufferedWriter().use { w -> file.bufferedReader().useLines { lines -> lines.forEach { w.write(LogRedactor.redact(it)); w.write("\n") } } }
+        return copy
     }
 
     /** Zips every log file and builds a share-sheet [Intent], so a tester can send them from any chat app. */
@@ -69,7 +79,10 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
         ZipOutputStream(zip.outputStream()).use { out ->
             logDir(context).listFiles()?.sortedBy { it.name }?.forEach { f ->
                 out.putNextEntry(ZipEntry(f.name))
-                f.inputStream().use { it.copyTo(out) }
+                // Files written before redaction existed still hold the car's secrets; hide them here too.
+                val writer = out.bufferedWriter()
+                f.bufferedReader().useLines { lines -> lines.forEach { writer.write(LogRedactor.redact(it)); writer.write("\n") } }
+                writer.flush()
                 out.closeEntry()
             }
         }
@@ -98,7 +111,7 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
         }
         val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
         return runCatching {
-            resolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } }
+            resolver.openOutputStream(uri)?.use { out -> redactedCopy(file).inputStream().use { it.copyTo(out) } }
             name
         }.getOrNull()
     }
@@ -135,7 +148,7 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
         private fun write(context: Context, timeMs: Long, line: String) = writer.execute {
             runCatching {
                 currentFile(context)
-                val text = "${TIMESTAMP_FORMAT.format(Date(timeMs))}  $line\n"
+                val text = "${TIMESTAMP_FORMAT.format(Date(timeMs))}  ${LogRedactor.redact(line)}\n"
                 out?.write(text)
                 bytesWritten += text.length
                 if (writer.queue.isEmpty()) out?.flush()
