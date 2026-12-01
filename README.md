@@ -46,6 +46,7 @@ Needs JDK 17 and the Android SDK.
 DriveCast is a modified version of [AA Bridge](https://github.com/alimorgaan/AA-Bridge) by Ali Morgan,
 which is based on [CarAALink](https://github.com/JObersi10/CarAALink) by JObersi10.
 Changes in DriveCast: phone-hotspot wireless mode, phone-screen mirroring restored from CarAALink, new name and app ID, no update check, no donation prompts.
+Modified by [adyra](https://github.com/adyra), November–December 2026; see the git history for each change and its date.
 
 GPL-3.0, see [LICENSE](LICENSE). The Inter and Space Grotesk fonts are under the SIL Open Font License, see [docs/font-licenses](docs/font-licenses). If you share the app, share its source code under the same license.
 The Android Auto head unit certificate comes from aasdk, see [PROVENANCE.md](app/src/main/assets/aa/PROVENANCE.md).
