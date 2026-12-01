@@ -292,4 +292,31 @@
     <string name="language_system">Follow phone</string>
     <string name="language_english" translatable="false">English</string>
     <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
+
+    <!-- Phone-screen mirroring -->
+    <string name="mirror_channel">Phone screen on the car</string>
+    <string name="mirror_ask_title">Show your phone screen on the car</string>
+    <string name="mirror_ask_body">Tap, then Start, to allow it.</string>
+    <string name="mirror_car_exit">Android Auto</string>
+    <string name="mirror_car_back">Back</string>
+    <string name="car_show_phone_screen">Show phone screen</string>
+    <string name="mirror_show">Show phone screen on the car</string>
+    <string name="mirror_show_hint">Mirrors everything on your phone, like video apps Android Auto doesn\'t have. Use it only when parked.</string>
+    <string name="mirror_on_title">Your phone screen is on the car</string>
+    <string name="mirror_on_body">Tap Android Auto on the car screen, or below, to go back.</string>
+    <string name="mirror_back_to_aa">Back to Android Auto</string>
+    <string name="mirror_touch_title">Turn on touch control</string>
+    <string name="mirror_touch_body">So taps on the car screen work on your phone. In Accessibility, open **DriveCast touch control** and turn it on.</string>
+    <string name="mirror_touch_restricted">Greyed out? Open DriveCast\'s App info, tap ⋮, then **Allow restricted settings**.</string>
+    <string name="mirror_touch_button">Open Accessibility settings</string>
+    <string name="settings2_touch">Touch control for phone screen</string>
+    <string name="settings2_touch_on">On · car taps work on the mirrored phone</string>
+    <string name="settings2_touch_off">Off · needed to tap the mirrored phone from the car</string>
+    <string name="touch_service_label">DriveCast touch control</string>
+    <string name="touch_service_description">Lets taps and swipes on your car screen control your phone while DriveCast shows the phone screen on the car. DriveCast doesn\'t read what\'s on your screen.</string>
+    <string name="mirror_warn_title">Use only when parked</string>
+    <string name="mirror_warn_body">Your whole phone screen will show on the car, including videos. Don\'t watch or use it while driving.</string>
+    <string name="mirror_warn_ok">Show phone screen</string>
+    <string name="mirror_warn_dont_show">Don\'t show this again</string>
+    <string name="mirror_car_notice">Phone screen · use only when parked</string>
 </resources>

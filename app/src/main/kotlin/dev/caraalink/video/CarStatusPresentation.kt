@@ -27,6 +27,7 @@ class CarStatusPresentation(
     display: Display,
     private val screen: CarScreen,
     private val onOpenAa: () -> Unit,
+    private val onOpenMirror: () -> Unit = {},
 ) : Presentation(context, display) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,7 +59,10 @@ class CarStatusPresentation(
                 ProgressBar(context).apply { indeterminateTintList = ColorStateList.valueOf(ACCENT) },
                 spaced(dp(48), dp(48)),
             )
-            CarScreen.CLOSED -> column.addView(openButton(), spaced())
+            CarScreen.CLOSED -> {
+                column.addView(openButton(), spaced())
+                column.addView(mirrorButton(), spaced(top = dp(14)))
+            }
         }
         setContentView(FrameLayout(context).apply {
             setBackgroundColor(BACKGROUND)
@@ -112,6 +116,18 @@ class CarStatusPresentation(
         background = GradientDrawable().apply { setColor(BRAND); cornerRadius = dp(40).toFloat() }
         isClickable = true
         setOnClickListener { onOpenAa() }
+    }
+
+    /** Second choice on Closed: show the phone screen instead (the phone asks for permission). */
+    private fun mirrorButton() = TextView(context).apply {
+        setText(R.string.car_show_phone_screen)
+        textSize = 20f
+        setTextColor(ACCENT)
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(36), dp(16), dp(36), dp(16))
+        background = GradientDrawable().apply { setColor(SURFACE); cornerRadius = dp(40).toFloat() }
+        isClickable = true
+        setOnClickListener { onOpenMirror() }
     }
 
     private fun spaced(width: Int = ViewGroup.LayoutParams.WRAP_CONTENT, height: Int = ViewGroup.LayoutParams.WRAP_CONTENT, top: Int = dp(16)) =

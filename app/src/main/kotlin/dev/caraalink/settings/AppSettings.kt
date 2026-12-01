@@ -38,6 +38,10 @@ object AppSettings {
     fun preferWireless(context: Context): Boolean = prefs(context).getBoolean("prefer_wireless", true)
     fun setPreferWireless(context: Context, value: Boolean) = prefs(context).edit().putBoolean("prefer_wireless", value).apply()
 
+    /** "Don't show again" on the parked-only warning before mirroring. */
+    fun skipMirrorWarning(context: Context): Boolean = prefs(context).getBoolean("skip_mirror_warning", false)
+    fun setSkipMirrorWarning(context: Context, value: Boolean) = prefs(context).edit().putBoolean("skip_mirror_warning", value).apply()
+
     /** The car's Bluetooth: when it connects, DriveCast starts looking for the car. Null when off. */
     fun autoConnectBluetooth(context: Context): RememberedCar? {
         val p = prefs(context)

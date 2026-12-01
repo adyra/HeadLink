@@ -13,6 +13,7 @@ import android.content.pm.ServiceInfo
 import dev.caraalink.link.CarSession
 import android.hardware.usb.UsbAccessory
 import android.hardware.usb.UsbManager
+import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -158,6 +159,8 @@ class UsbLinkForegroundService : Service() {
                     ?: AppSettings.wirelessCar(this)
                 beginWireless(target)
             }
+            ACTION_MIRROR_GRANTED -> onMirrorGranted(intent)
+            ACTION_MIRROR_STOP -> session?.leaveMirror()
             ACTION_STOP -> {
                 Log.i(TAG, "onStartCommand: ACTION_STOP")
                 stopping = true
@@ -316,8 +319,10 @@ class UsbLinkForegroundService : Service() {
      * Android 14 refuses a microphone-typed start from the background (transport reconnects run there),
      * so fall back to connectedDevice alone rather than failing the session.
      */
-    private fun startForegroundWithMic(wireless: Boolean = false) {
+    private fun startForegroundWithMic(wireless: Boolean = false, projection: Boolean = false) {
         val notification = buildNotification(ConnectionStateHolder.snapshot)
+        // Android 14 wants the mediaProjection type on the service before the capture starts.
+        val capture = if (projection) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
         val micGranted = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
         // Wi-Fi Direct scans count as location access up to Android 12, so a reconnect mid-drive needs this type.
         val location = if (wireless && needsLocationForWifiDirect() && hasFineLocation()) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
@@ -325,7 +330,7 @@ class UsbLinkForegroundService : Service() {
         if (micGranted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             try {
                 startForeground(NOTIFICATION_ID, notification,
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or location)
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or location or capture)
                 phoneLog.log("service started with microphone")
                 return
             } catch (e: SecurityException) {
@@ -333,7 +338,27 @@ class UsbLinkForegroundService : Service() {
             }
         }
         phoneLog.log("service started without microphone (permission=$micGranted)")
-        startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or location)
+        startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or location or capture)
+    }
+
+    /** The driver allowed screen capture: show the phone screen on the car. */
+    private fun onMirrorGranted(intent: Intent) {
+        val code = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
+        @Suppress("DEPRECATION")
+        val data = intent.getParcelableExtra<Intent>(EXTRA_RESULT_DATA) ?: return
+        val s = session
+        if (s == null) {
+            phoneLog.log("mirror: allowed, but no car is connected")
+            if (pendingAccessory == null && ConnectionStateHolder.snapshot.link == CarLink.NONE) stopSelf()
+            return
+        }
+        try {
+            startForegroundWithMic(wireless = ConnectionStateHolder.snapshot.link == CarLink.WIRELESS, projection = true)
+            val projection = getSystemService(MediaProjectionManager::class.java).getMediaProjection(code, data)
+            if (projection != null) s.startMirror(projection) else phoneLog.log("mirror: no screen capture returned")
+        } catch (e: Exception) {
+            phoneLog.log("mirror: could not start screen capture: $e")
+        }
     }
 
     private fun needsLocationForWifiDirect() = Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2
@@ -707,6 +732,10 @@ class UsbLinkForegroundService : Service() {
         internal fun afterFailedAttempt(reconnectUntil: Long, now: Long): WirelessPhase? =
             if (now < reconnectUntil) null else WirelessPhase.FAILED
 
+        const val ACTION_MIRROR_GRANTED = "dev.caraalink.service.action.MIRROR_GRANTED"
+        const val ACTION_MIRROR_STOP = "dev.caraalink.service.action.MIRROR_STOP"
+        const val EXTRA_RESULT_CODE = "result_code"
+        const val EXTRA_RESULT_DATA = "result_data"
         const val ACTION_START_WIRELESS = "dev.caraalink.service.action.START_WIRELESS"
         const val EXTRA_CAR_ADDRESS = "car_address"
         const val EXTRA_CAR_NAME = "car_name"

@@ -286,4 +286,31 @@
     <!-- Language -->
     <string name="settings2_language">Bahasa</string>
     <string name="language_system">Ikuti ponsel</string>
+
+    <!-- Phone-screen mirroring -->
+    <string name="mirror_channel">Layar ponsel di mobil</string>
+    <string name="mirror_ask_title">Tampilkan layar ponsel di mobil</string>
+    <string name="mirror_ask_body">Ketuk, lalu Mulai, untuk mengizinkan.</string>
+    <string name="mirror_car_exit">Android Auto</string>
+    <string name="mirror_car_back">Kembali</string>
+    <string name="car_show_phone_screen">Tampilkan layar ponsel</string>
+    <string name="mirror_show">Tampilkan layar ponsel di mobil</string>
+    <string name="mirror_show_hint">Menampilkan semua isi ponsel, seperti aplikasi video yang tidak ada di Android Auto. Gunakan hanya saat parkir.</string>
+    <string name="mirror_on_title">Layar ponsel tampil di mobil</string>
+    <string name="mirror_on_body">Ketuk Android Auto di layar mobil, atau di bawah, untuk kembali.</string>
+    <string name="mirror_back_to_aa">Kembali ke Android Auto</string>
+    <string name="mirror_touch_title">Nyalakan kontrol sentuh</string>
+    <string name="mirror_touch_body">Agar ketukan di layar mobil berfungsi di ponsel. Di Aksesibilitas, buka **DriveCast touch control** lalu nyalakan.</string>
+    <string name="mirror_touch_restricted">Tidak bisa dinyalakan? Buka Info aplikasi DriveCast, ketuk ⋮, lalu **Izinkan setelan terbatas**.</string>
+    <string name="mirror_touch_button">Buka setelan Aksesibilitas</string>
+    <string name="settings2_touch">Kontrol sentuh untuk layar ponsel</string>
+    <string name="settings2_touch_on">Nyala · ketukan di mobil berfungsi di ponsel</string>
+    <string name="settings2_touch_off">Mati · dibutuhkan untuk mengetuk layar ponsel dari mobil</string>
+    <string name="touch_service_label">DriveCast touch control</string>
+    <string name="touch_service_description">Ketukan dan usapan di layar mobil bisa mengontrol ponsel saat DriveCast menampilkan layar ponsel di mobil. DriveCast tidak membaca isi layar kamu.</string>
+    <string name="mirror_warn_title">Gunakan hanya saat parkir</string>
+    <string name="mirror_warn_body">Seluruh layar ponsel akan tampil di mobil, termasuk video. Jangan menonton atau memakainya sambil menyetir.</string>
+    <string name="mirror_warn_ok">Tampilkan layar ponsel</string>
+    <string name="mirror_warn_dont_show">Jangan tampilkan lagi</string>
+    <string name="mirror_car_notice">Layar ponsel · gunakan hanya saat parkir</string>
 </resources>

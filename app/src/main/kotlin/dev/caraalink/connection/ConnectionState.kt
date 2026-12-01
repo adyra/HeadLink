@@ -39,6 +39,8 @@ data class ConnectionSnapshot(
     val target: RememberedCar? = null,
     /** Wall-clock time Android Auto first reached the car in this connection; null while not connected. */
     val connectedSince: Long? = null,
+    /** The car shows the mirrored phone screen instead of Android Auto. */
+    val mirroring: Boolean = false,
 )
 
 /**

@@ -62,6 +62,8 @@ import dev.caraalink.connection.ConnectionSnapshot
 import dev.caraalink.connection.ConnectionStateHolder
 import dev.caraalink.connection.WirelessPhase
 import dev.caraalink.diagnostics.DiagnosticLogger
+import dev.caraalink.mirror.MirrorRequestActivity
+import dev.caraalink.mirror.PhoneTouchService
 import dev.caraalink.service.CarConnector
 import dev.caraalink.service.UsbLinkForegroundService
 import dev.caraalink.settings.AppSettings
@@ -476,12 +478,66 @@ private fun ConnectedContent(connection: ConnectionSnapshot, method: ConnectMeth
                 }
             }
         }
+        if (connection.mirroring) MirroringCard(context)
         DcCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
             DetailRow(DcIcons.Car, stringResource(R.string.connected2_car), carName)
             DetailRow(method.info.icon, stringResource(R.string.connected2_connection), stringResource(method.info.label))
             DetailRow(DcIcons.Clock, stringResource(R.string.connected2_since), since, last = true)
         }
+        if (!connection.mirroring) {
+            OutlineAction(stringResource(R.string.mirror_show), { MirrorRequestActivity.ask(context) }, leadingIcon = DcIcons.Phone, color = DC.Accent)
+            Text(stringResource(R.string.mirror_show_hint), style = MaterialTheme.typography.bodySmall, color = DC.Muted,
+                modifier = Modifier.padding(horizontal = 4.dp))
+        }
         NoteCard(DcIcons.Info, stringResource(R.string.connected2_note))
+    }
+}
+
+/** True once DriveCast touch control is on in Accessibility; re-checked whenever the app comes back. */
+@Composable
+fun rememberTouchControlOn(): Boolean {
+    val context = LocalContext.current
+    val on = remember { mutableStateOf(PhoneTouchService.isEnabled(context)) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) { lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { on.value = PhoneTouchService.isEnabled(context) } }
+    return on.value
+}
+
+/** The car shows the phone screen: a way back to Android Auto, and touch setup if it's still off. */
+@Composable
+private fun MirroringCard(context: android.content.Context) {
+    val touchOn = rememberTouchControlOn()
+    DcCard(background = DC.AccentSurface, border = DC.Accent, radius = 20.dp, padding = PaddingValues(18.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(DcIcons.Phone, contentDescription = null, tint = DC.Accent, modifier = Modifier.size(26.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.mirror_on_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.mirror_on_body), style = MaterialTheme.typography.bodySmall, color = DC.Muted)
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        PrimaryAction(stringResource(R.string.mirror_back_to_aa), {
+            context.startService(Intent(context, UsbLinkForegroundService::class.java).setAction(UsbLinkForegroundService.ACTION_MIRROR_STOP))
+        })
+    }
+    if (!touchOn) TouchControlCard()
+}
+
+/** Asks the driver to turn on DriveCast touch control in Accessibility. */
+@Composable
+fun TouchControlCard() {
+    val context = LocalContext.current
+    DcCard(background = DC.WarnSurface, border = DC.WarnBorder, radius = 20.dp, padding = PaddingValues(18.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Icon(DcIcons.Warning, contentDescription = null, tint = DC.Warn, modifier = Modifier.size(24.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.mirror_touch_title), style = MaterialTheme.typography.titleMedium, color = DC.WarnTitle)
+                RichText(stringResource(R.string.mirror_touch_body), color = DC.WarnText)
+                RichText(stringResource(R.string.mirror_touch_restricted), color = DC.Muted, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        SmallAction(stringResource(R.string.mirror_touch_button), { PhoneTouchService.openSettings(context) }, trailingIcon = DcIcons.External, color = DC.Warn)
     }
 }
 

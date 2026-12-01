@@ -35,7 +35,43 @@ class CarSession(
     private var encoder: CarVideoEncoder? = null
     private var pxc: PxcChannel? = null
     private val features = CarFeatures(context)
-    private val display = CarDisplay(context, onOpenAa = { openAndroidAuto() })
+    private val display = CarDisplay(
+        context,
+        onOpenAa = { openAndroidAuto() },
+        onOpenMirror = { dev.caraalink.mirror.MirrorRequestActivity.ask(context) },
+        onLeaveMirror = { leaveMirror() },
+    )
+
+    /** Shows the phone screen on the car instead of Android Auto (which is closed meanwhile). */
+    fun startMirror(projection: android.media.projection.MediaProjection) {
+        main.post { showMirror(projection) }
+    }
+
+    private fun showMirror(projection: android.media.projection.MediaProjection) {
+        if (released) {
+            runCatching { projection.stop() }
+            return
+        }
+        logger.log("mirror: showing the phone screen (touch control ${if (dev.caraalink.mirror.PhoneTouchService.instance != null) "on" else "off"})")
+        aaWatchdog.removeCallbacksAndMessages(null)
+        pollThread?.interrupt()
+        AndroidAutoServer.cancelNeedsTap(context)
+        display.showMirror(projection)
+        ConnectionStateHolder.update { it.copy(mirroring = true) }
+    }
+
+    /** Back from the phone screen to Android Auto. */
+    fun leaveMirror() {
+        main.post { backToAa() }
+    }
+
+    private fun backToAa() {
+        if (released || !display.isMirroring) return
+        logger.log("mirror: back to Android Auto")
+        display.endMirror()
+        ConnectionStateHolder.update { it.copy(mirroring = false) }
+        openAndroidAuto()
+    }
 
     /** The driver left Android Auto on purpose; stay on Closed until they tap to reopen. */
     private fun closeAa() {
@@ -123,6 +159,7 @@ class CarSession(
         encoder?.release()
         encoder = null
         display.release()
+        ConnectionStateHolder.update { if (it.mirroring) it.copy(mirroring = false) else it }
         synchronized(frameLock) { dataStream = null; pullQueue.clear() }
     }
 
@@ -182,8 +219,8 @@ class CarSession(
             }
             // Gearhead tears down the previous session for ~2s after an exit; don't race it.
             Thread.sleep(2000)
-            if (!mayAutoOpenAa(released, display.screen)) {
-                logger.log("openAndroidAuto: unplugged or closed while starting -- not opening")
+            if (!mayAutoOpenAa(released, display.screen) || display.isMirroring) {
+                logger.log("openAndroidAuto: unplugged, closed or mirroring while starting -- not opening")
                 openingAa = false
                 return@Thread
             }
@@ -193,7 +230,10 @@ class CarSession(
             probe.onGaveUp = { main.post { onAaNotResponding() } }
             probe.start()
             openingAa = false
-            main.post { if (!released) showAaSurface() }
+            main.post {
+                // The driver switched to the phone screen while Android Auto was starting.
+                if (display.isMirroring) probe.stop() else if (!released) showAaSurface()
+            }
         }, "AA-server-check").start()
     }
 
@@ -449,7 +489,9 @@ class CarSession(
 
     override fun onKey(key: Int) {
         logger.log("car key $key")
-        if (key == MirrorControlChannel.KEY_HOME || key == MirrorControlChannel.KEY_BACK) closeAa()
+        if (key == MirrorControlChannel.KEY_HOME || key == MirrorControlChannel.KEY_BACK) {
+            if (display.isMirroring) leaveMirror() else closeAa()
+        }
     }
 
     override fun onDataStreamOpen(stream: MirrorStream) {
