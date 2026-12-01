@@ -33,7 +33,13 @@ class HotspotLink(
     private val context: Context,
     private val logger: DiagnosticLogger,
     private val listener: WirelessLink.Listener,
+    /** Look on the phone's normal Wi-Fi connection instead of its hotspot (phone and car on one network). */
+    private val sameWifi: Boolean = false,
 ) : CarFinder {
+
+    private val tag = if (sameWifi) "same wifi" else "hotspot"
+
+    private fun interfaces(): List<HotspotInterface> = if (sameWifi) wifiInterfaces() else hotspotInterfaces()
 
     private val main = Handler(Looper.getMainLooper())
     private val nsd = context.getSystemService(NsdManager::class.java)
@@ -65,7 +71,7 @@ class HotspotLink(
                     if (alive) {
                         main.postDelayed(this, ALIVE_MS)
                     } else {
-                        logger.log("hotspot: car $host stopped answering")
+                        logger.log("$tag: car $host stopped answering")
                         found = null
                         listener.onGroupLost()
                     }
@@ -77,9 +83,9 @@ class HotspotLink(
     override fun scan() {
         if (closed) return
         found = null
-        SocketTransport.extraInterfaces = hotspotInterfaces().map { it.name }.toSet()
+        SocketTransport.extraInterfaces = interfaces().map { it.name }.toSet()
         if (scanning.compareAndSet(false, true)) {
-            logger.log("hotspot: looking for the car on the phone's hotspot")
+            logger.log(if (sameWifi) "same wifi: looking for the car on the phone's Wi-Fi network" else "hotspot: looking for the car on the phone's hotspot")
             startNsd()
             rescan.run()
         }
@@ -128,7 +134,7 @@ class HotspotLink(
                 val ports = helloPorts(host, local)
                 main.post {
                     if (closed || found != host) return@post
-                    logger.log("hotspot: car at $host (via $how), hello ports to try: $ports")
+                    logger.log("$tag: car at $host (via $how), hello ports to try: $ports")
                     listener.onCarReachable(host, local, ports)
                     main.postDelayed(liveness, ALIVE_MS)
                 }
@@ -145,11 +151,11 @@ class HotspotLink(
     // --- subnet sweep ---
 
     private fun sweepOnce() {
-        val ifaces = hotspotInterfaces()
+        val ifaces = interfaces()
         SocketTransport.extraInterfaces = ifaces.map { it.name }.toSet()
         val desc = ifaces.joinToString { "${it.name}=${it.address.hostAddress}/${it.prefix}" }
         if (desc != lastIfaceLog) {
-            logger.log(if (ifaces.isEmpty()) "hotspot: no hotspot interface yet -- is the phone's hotspot on?" else "hotspot: interfaces $desc")
+            logger.log(if (ifaces.isEmpty()) "$tag: no interface yet -- is the phone's ${if (sameWifi) "Wi-Fi connected" else "hotspot on"}?" else "$tag: interfaces $desc")
             lastIfaceLog = desc
         }
         if (ifaces.isEmpty() || !sweeping.compareAndSet(false, true)) return
@@ -190,7 +196,7 @@ class HotspotLink(
         if (found == null && alive.isNotEmpty()) {
             val details = alive.sorted().joinToString { host -> "$host open=${openPorts(host, iface.address)}" }
             if (details != lastAliveLog) {
-                logger.log("hotspot: devices without port ${CarHello.PORT}: $details")
+                logger.log("$tag: devices without port ${CarHello.PORT}: $details")
                 lastAliveLog = details
             }
         }
@@ -241,7 +247,7 @@ class HotspotLink(
                         val host = s.host as? Inet4Address ?: return
                         logger.log("hotspot mDNS: '${s.serviceName}' at ${host.hostAddress}:${s.port}")
                         if (s.port > 0) mdnsPorts[host.hostAddress!!] = s.port
-                        val local = hotspotInterfaces().firstOrNull { sameSubnet(it.address, host, it.prefix) }?.address
+                        val local = interfaces().firstOrNull { sameSubnet(it.address, host, it.prefix) }?.address
                         report(host.hostAddress!!, local, "mDNS")
                     }
                 })
@@ -268,7 +274,15 @@ class HotspotLink(
         /** Address used for the "car on my hotspot" choice, in place of a Wi-Fi Direct MAC. */
         const val ADDRESS = "hotspot"
 
+        /** Address used for the "same Wi-Fi network" choice. */
+        const val SAME_WIFI_ADDRESS = "wifi"
+
         fun isHotspot(address: String?) = address == ADDRESS
+
+        fun isSameWifi(address: String?) = address == SAME_WIFI_ADDRESS
+
+        /** Either way of finding the car on an IP network rather than over Wi-Fi Direct. */
+        fun isLan(address: String?) = isHotspot(address) || isSameWifi(address)
 
         data class HotspotInterface(val name: String, val address: Inet4Address, val prefix: Int)
 
@@ -290,6 +304,25 @@ class HotspotLink(
             val named = all.filter { isHotspotName(it.name) }
             return named.ifEmpty { all.filter { it.name == "wlan0" && it.address.hostAddress!!.endsWith(".1") } }
         }
+
+        /**
+         * The phone's normal Wi-Fi connection: wlan0 (or another wlan that isn't a hotspot), private IPv4.
+         * A phone whose own hotspot runs on wlan0 (address ends in .1) is left out: that is hotspot mode.
+         */
+        fun wifiInterfaces(): List<HotspotInterface> =
+            runCatching { NetworkInterface.getNetworkInterfaces().toList() }.getOrDefault(emptyList())
+                .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
+                .filter { isWifiClientName(it.name) }
+                .flatMap { ni ->
+                    ni.interfaceAddresses.mapNotNull { a ->
+                        val addr = a.address as? Inet4Address ?: return@mapNotNull null
+                        if (!addr.isSiteLocalAddress) return@mapNotNull null
+                        HotspotInterface(ni.name, addr, a.networkPrefixLength.toInt())
+                    }
+                }
+                .filterNot { hotspotInterfaces().any { h -> h.address == it.address } }
+
+        internal fun isWifiClientName(name: String): Boolean = name.startsWith("wlan") && !isHotspotName(name)
 
         internal fun isHotspotName(name: String): Boolean =
             name.startsWith("ap") || name.startsWith("swlan") || name.startsWith("softap") ||

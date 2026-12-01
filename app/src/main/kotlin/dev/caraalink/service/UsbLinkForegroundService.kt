@@ -362,8 +362,10 @@ class UsbLinkForegroundService : Service() {
                 phase = ConnectionPhase.DISCONNECTED, target = target)
         }
         startWirelessSession(fresh = true)
-        val hotspot = HotspotLink.isHotspot(target.address)
-        wirelessLink = (if (hotspot) HotspotLink(this, wirelessLog, wirelessListener) else WirelessLink(this, wirelessLog, wirelessListener))
+        // The phone's hotspot and a shared Wi-Fi network are both found the same way: mDNS plus a subnet sweep.
+        val hotspot = HotspotLink.isLan(target.address)
+        wirelessLink = (if (hotspot) HotspotLink(this, wirelessLog, wirelessListener, sameWifi = HotspotLink.isSameWifi(target.address))
+            else WirelessLink(this, wirelessLog, wirelessListener))
             .also { it.scan() }
         // On a hotspot the driver may still be joining the car to it, so wait longer,
         // and a hello that goes unanswered is retried (the car may still be opening its listener).

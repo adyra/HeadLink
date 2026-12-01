@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DriveCast mark for notifications and About: car with wireless waves. -->
+<!-- DriveCast mark for notifications: a screen with cast waves. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
-        android:pathData="M9.2,5.2A4,4 0,0 1,14.8 5.2" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
-        android:pathData="M6.9,2.9A7.2,7.2 0,0 1,17.1 2.9" />
-    <group android:translateX="2.4" android:translateY="5.6" android:scaleX="0.8" android:scaleY="0.8">
-        <path android:fillColor="#FFFFFFFF"
-            android:pathData="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11H5z" />
-    </group>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3,17a4,4 0,0 1,4 4M3,13a8,8 0,0 1,8 8M3,9a12,12 0,0 1,12 12" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3,7V5a2,2 0,0 1,2 -2h14a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2h-4" />
 </vector>

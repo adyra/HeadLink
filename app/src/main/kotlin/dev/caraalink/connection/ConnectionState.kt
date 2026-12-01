@@ -37,6 +37,8 @@ data class ConnectionSnapshot(
     val suggestion: NearbyDevice? = null,
     /** The car the wireless search is for; kept after NOT_FOUND or FAILED so Try again retries it. */
     val target: RememberedCar? = null,
+    /** Wall-clock time Android Auto first reached the car in this connection; null while not connected. */
+    val connectedSince: Long? = null,
 )
 
 /**
@@ -54,7 +56,7 @@ object ConnectionStateHolder {
 
     @Synchronized
     fun update(transform: (ConnectionSnapshot) -> ConnectionSnapshot) {
-        snapshot = transform(snapshot)
+        snapshot = withConnectedSince(transform(snapshot), System.currentTimeMillis())
         listeners.toList().forEach { it(snapshot) }
     }
 
@@ -67,4 +69,11 @@ object ConnectionStateHolder {
     fun removeListener(listener: (ConnectionSnapshot) -> Unit) {
         listeners.remove(listener)
     }
+}
+
+/** Starts the clock on the first stream; a reconnect mid-drive keeps it; a disconnect clears it. */
+internal fun withConnectedSince(s: ConnectionSnapshot, now: Long): ConnectionSnapshot = when (s.phase) {
+    ConnectionPhase.STREAMING -> if (s.connectedSince == null) s.copy(connectedSince = now) else s
+    ConnectionPhase.ATTACHED, ConnectionPhase.RECONNECTING -> s
+    else -> if (s.connectedSince != null) s.copy(connectedSince = null) else s
 }

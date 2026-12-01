@@ -28,6 +28,25 @@ object AppSettings {
     fun carConnectedOnce(context: Context): Boolean = prefs(context).getBoolean("car_connected_once", false)
     fun setCarConnectedOnce(context: Context) = prefs(context).edit().putBoolean("car_connected_once", true).apply()
 
+    /** How Connect reaches the car; picked on the "How to connect" screen. */
+    fun connectMethod(context: Context): ConnectMethod =
+        ConnectMethod.fromKey(prefs(context).getString("connect_method", null))
+    fun setConnectMethod(context: Context, method: ConnectMethod) =
+        prefs(context).edit().putString("connect_method", method.key).apply()
+
+    /** Opening DriveCast starts the wireless search on its own; a plugged-in cable still wins. */
+    fun preferWireless(context: Context): Boolean = prefs(context).getBoolean("prefer_wireless", true)
+    fun setPreferWireless(context: Context, value: Boolean) = prefs(context).edit().putBoolean("prefer_wireless", value).apply()
+
+    /** The car's Bluetooth: when it connects, DriveCast starts looking for the car. Null when off. */
+    fun autoConnectBluetooth(context: Context): RememberedCar? {
+        val p = prefs(context)
+        val address = p.getString("auto_bt_address", null) ?: return null
+        return RememberedCar(p.getString("auto_bt_name", null) ?: address, address)
+    }
+    fun setAutoConnectBluetooth(context: Context, device: RememberedCar?) = prefs(context).edit()
+        .putString("auto_bt_name", device?.name).putString("auto_bt_address", device?.address).apply()
+
 
     fun wirelessCar(context: Context): RememberedCar? {
         val p = prefs(context)

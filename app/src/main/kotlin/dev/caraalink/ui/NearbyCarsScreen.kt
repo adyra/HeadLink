@@ -104,7 +104,7 @@ fun NearbyCarsScreen(onBack: () -> Unit, onConnecting: () -> Unit) {
     }
 
     SubScreen(stringResource(R.string.nearby_title), onBack) {
-        Column(Modifier.padding(horizontal = 16.dp)) {
+        Column(Modifier.padding(horizontal = 20.dp)) {
             // Cars that join the phone's hotspot (no Wi-Fi Direct), e.g. Suzuki XL7.
             val hotspotRemembered = HotspotLink.isHotspot(remembered?.address)
             val hotspotName = stringResource(R.string.hotspot_car_name)

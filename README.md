@@ -8,10 +8,22 @@ See [SUZUKI-XL7-HOTSPOT.md](SUZUKI-XL7-HOTSPOT.md) for how hotspot mode works an
 
 ## Connecting
 
-- **Cable:** plug the phone into the car's USB port, choose DriveCast and Always.
-- **Wireless (hotspot):** turn on the phone's hotspot, join it from the car's Wi-Fi settings, open EasyConnection on the car,
-  then in DriveCast tap Connect without a cable → Car on my phone's hotspot.
-- **Wireless (Wi-Fi Direct):** for head units that show up in the Nearby cars list.
+Pick the method once on Home → Connect with … → Change; DriveCast remembers it.
+
+- **Phone hotspot (recommended):** turn on the phone's hotspot, join it from the car's Wi-Fi settings, open EasyConnection
+  on the car, then tap Connect.
+- **Wi-Fi Direct:** for head units that show up in the Nearby cars list.
+- **Same Wi-Fi network:** phone and car both on one network (the car's own hotspot, a pocket router). Found the same way
+  as hotspot mode, on the phone's normal Wi-Fi. Not yet tested in a car.
+- **USB cable:** plug the phone into the car's USB port, choose DriveCast and Always.
+
+Settings → Connect automatically: pick the car's Bluetooth from your paired devices. When it connects, DriveCast starts
+looking for the car. If Android blocks that from the background, a "Your car is on" notification connects in one tap.
+Prefer wireless: opening DriveCast reconnects to a car it reached wirelessly before.
+
+Languages: English and Bahasa Indonesia. DriveCast follows the phone's language, or pick one in Settings → Language
+(on Android 13+ also in the phone's Settings → Apps → DriveCast → Language). Text lives in `res/values/strings.xml` and
+`res/values-in/strings.xml`; a unit test fails if a string is missing from the Indonesian file.
 
 One-time setup: turn on Android Auto developer mode (tap Version 10 times in Android Auto settings), then ⋮ → Start head unit server.
 
@@ -29,7 +41,7 @@ DriveCast is a modified version of [AA Bridge](https://github.com/alimorgaan/AA-
 which is based on [CarAALink](https://github.com/JObersi10/CarAALink) by JObersi10.
 Changes in DriveCast: phone-hotspot wireless mode, new name and app ID, no update check, no donation prompts.
 
-GPL-3.0, see [LICENSE](LICENSE). If you share the app, share its source code under the same license.
+GPL-3.0, see [LICENSE](LICENSE). The Inter and Space Grotesk fonts are under the SIL Open Font License, see [docs/font-licenses](docs/font-licenses). If you share the app, share its source code under the same license.
 The Android Auto head unit certificate comes from aasdk, see [PROVENANCE.md](app/src/main/assets/aa/PROVENANCE.md).
 
 Android Auto is a trademark of Google LLC. DriveCast is not affiliated with Google, Suzuki, or the makers of CarbitLink or QDLink.

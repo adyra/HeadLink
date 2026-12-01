@@ -25,6 +25,8 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
+        // Only the app's own languages, so library text (dialogs, buttons) never shows a third language.
+        resourceConfigurations += listOf("en", "in")
         buildConfigField("String", "GIT_SHA", "\"${gitSha()}\"")
     }
 

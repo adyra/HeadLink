@@ -32,7 +32,7 @@ private const val SOURCE_URL = "https://github.com/alimorgaan/AA-Bridge"
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     SubScreen(stringResource(R.string.settings_about), onBack) {
-        Column(Modifier.padding(horizontal = 24.dp)) {
+        Column(Modifier.padding(horizontal = 20.dp)) {
             Spacer(Modifier.height(24.dp))
             Box(
                 Modifier.size(72.dp).background(Dash.GlowTeal, RoundedCornerShape(22.dp)),

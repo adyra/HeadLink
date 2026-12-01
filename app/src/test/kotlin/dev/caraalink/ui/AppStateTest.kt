@@ -20,11 +20,10 @@ class AppStateTest {
 
     @Test
     fun setupSteps() {
-        assertEquals(1, SetupProgress(false, false, false, false).currentStep())
-        assertEquals(2, SetupProgress(true, false, false, false).currentStep())
-        assertEquals(3, SetupProgress(true, true, false, false).currentStep())
-        assertEquals(4, SetupProgress(true, false, true, false).currentStep())
-        assertEquals(5, SetupProgress(true, false, true, true).currentStep())
+        assertEquals(1, SetupProgress(devModeConfirmed = false, serverRunning = false).currentStep())
+        assertEquals(2, SetupProgress(devModeConfirmed = true, serverRunning = false).currentStep())
+        assertEquals(3, SetupProgress(devModeConfirmed = false, serverRunning = true).currentStep())
+        assertEquals(3, SetupProgress(devModeConfirmed = true, serverRunning = true).currentStep())
     }
 
     @Test

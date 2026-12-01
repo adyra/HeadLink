@@ -6,10 +6,10 @@ import android.hardware.usb.UsbManager
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -19,18 +19,22 @@ import dev.caraalink.aa.AaTlsReceiver
 import dev.caraalink.aa.AaVersionProbe
 import dev.caraalink.service.UsbLinkForegroundService
 import dev.caraalink.settings.AppSettings
+import dev.caraalink.service.CarConnector
+import dev.caraalink.settings.ConnectMethod
 import dev.caraalink.ui.AboutScreen
+import dev.caraalink.ui.ChooseMethodScreen
 import dev.caraalink.ui.HelpScreen
 import dev.caraalink.ui.HomeScreen
 import dev.caraalink.ui.NearbyCarsScreen
 import dev.caraalink.ui.SettingsScreen
 import dev.caraalink.ui.SetupScreen
+import dev.caraalink.ui.SplashScreen
 import dev.caraalink.ui.theme.DriveCastTheme
 
-enum class Screen { SETUP, HOME, SETTINGS, HELP, ABOUT, NEARBY }
+enum class Screen { SPLASH, SETUP, HOME, METHOD, SETTINGS, HELP, ABOUT, NEARBY }
 
 /** The phone app: one Compose activity; also where Android sends the car's USB attach. */
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "MainActivity"
@@ -40,8 +44,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // The app is always dark, so the system bar icons stay light even in the phone's light mode.
         enableEdgeToEdge(
-            androidx.activity.SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-            androidx.activity.SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         Log.i(TAG, "onCreate: launch intent action=${intent?.action} extras=${intent?.extras}")
         dev.caraalink.diagnostics.CrashMarker.consumeLastCrash(this)?.let { summary ->
@@ -49,39 +53,55 @@ class MainActivity : ComponentActivity() {
         }
         maybeAutoStartOnAttach(intent, recreated = savedInstanceState != null)
         maybeStartAaTls(intent)
-        val firstScreen = if (AppSettings.setupComplete(this)) Screen.HOME else Screen.SETUP
+        maybeAutoConnectFromNotification(intent)
+        val firstScreen = when {
+            savedInstanceState == null -> Screen.SPLASH
+            AppSettings.setupComplete(this) -> Screen.HOME
+            else -> Screen.SETUP
+        }
         setContent {
             DriveCastTheme {
-                var screen by rememberSaveable { mutableStateOf(firstScreen) }
-                var fromSettings by rememberSaveable { mutableStateOf(false) }
-                var nearbyFrom by rememberSaveable { mutableStateOf(Screen.HOME) }
-                val back = {
-                    screen = when {
-                        screen == Screen.NEARBY -> nearbyFrom
-                        fromSettings && (screen == Screen.HELP || screen == Screen.ABOUT) -> Screen.SETTINGS
-                        else -> Screen.HOME
-                    }
-                    if (screen == Screen.HOME) fromSettings = false
-                }
-                val openNearby = { from: Screen -> nearbyFrom = from; screen = Screen.NEARBY }
-                BackHandler(enabled = screen != Screen.HOME && screen != Screen.SETUP) { back() }
+                // A small back stack: each entry is a screen; Back pops one.
+                var stack by rememberSaveable { mutableStateOf(arrayListOf(firstScreen)) }
+                val screen = stack.last()
+                val go = { to: Screen -> stack = ArrayList(stack + to) }
+                val reset = { to: Screen -> stack = arrayListOf(to) }
+                val back = { if (stack.size > 1) stack = ArrayList(stack.dropLast(1)) }
+                BackHandler(enabled = stack.size > 1) { back() }
                 when (screen) {
-                    Screen.SETUP -> SetupScreen(onDone = { screen = Screen.HOME }, onOpenNearby = { openNearby(Screen.SETUP) })
+                    Screen.SPLASH -> SplashScreen { running ->
+                        // A server that already runs means the one-time steps are done.
+                        if (running) AppSettings.setSetupComplete(this, true)
+                        reset(if (AppSettings.setupComplete(this)) Screen.HOME else Screen.SETUP)
+                    }
+                    Screen.SETUP -> SetupScreen(onDone = { reset(Screen.HOME) })
                     Screen.HOME -> HomeScreen(
-                        onOpenSettings = { screen = Screen.SETTINGS },
-                        onOpenNearby = { openNearby(Screen.HOME) },
+                        onOpenSettings = { go(Screen.SETTINGS) },
+                        onOpenNearby = { go(Screen.NEARBY) },
+                        onChangeMethod = { go(Screen.METHOD) },
+                        onTroubleshoot = { go(Screen.HELP) },
                     )
+                    Screen.METHOD -> ChooseMethodScreen(onBack = back)
                     Screen.SETTINGS -> SettingsScreen(
                         onBack = back,
-                        onHelp = { fromSettings = true; screen = Screen.HELP },
-                        onAbout = { fromSettings = true; screen = Screen.ABOUT },
+                        onSetupGuide = { go(Screen.SETUP) },
+                        onTroubleshoot = { go(Screen.HELP) },
+                        onAbout = { go(Screen.ABOUT) },
                     )
-                    Screen.HELP -> HelpScreen(onBack = back, onRunSetup = { fromSettings = false; screen = Screen.SETUP })
+                    Screen.HELP -> HelpScreen(onBack = back, onRunSetup = { reset(Screen.SETUP) })
                     Screen.ABOUT -> AboutScreen(onBack = back)
-                    Screen.NEARBY -> NearbyCarsScreen(onBack = back, onConnecting = { screen = Screen.HOME })
+                    Screen.NEARBY -> NearbyCarsScreen(onBack = back, onConnecting = { reset(Screen.HOME) })
                 }
             }
         }
+    }
+
+    /** The "Your car is on" notification: connect now that the driver tapped it. */
+    private fun maybeAutoConnectFromNotification(intent: Intent?) {
+        if (intent?.getBooleanExtra(CarConnector.EXTRA_AUTO_CONNECT, false) != true) return
+        intent.removeExtra(CarConnector.EXTRA_AUTO_CONNECT)
+        CarConnector.clearTapToConnect(this)
+        if (CarConnector.isIdle()) CarConnector.connect(this)
     }
 
     /**
@@ -171,11 +191,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // Opening the app connects to the remembered car; the cable and a running attempt both win.
-        // Without Nearby devices the scan can only fail; Home's Connect without a cable asks for it instead.
-        val canScan = checkSelfPermission(dev.caraalink.ui.NEARBY_PERMISSION) == android.content.pm.PackageManager.PERMISSION_GRANTED
-        if (canScan && dev.caraalink.ui.shouldAutoConnect(dev.caraalink.connection.ConnectionStateHolder.snapshot, AppSettings.wirelessCar(this) != null)) {
-            dev.caraalink.ui.startWireless(this)
+        // "Prefer wireless": opening the app connects to a car that was reached wirelessly before.
+        // The cable and a running attempt both win; Wi-Fi Direct also needs its scan permission.
+        val method = AppSettings.connectMethod(this)
+        val canScan = method != ConnectMethod.DIRECT ||
+            checkSelfPermission(dev.caraalink.ui.NEARBY_PERMISSION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        val remembered = AppSettings.wirelessCar(this) != null
+        if (AppSettings.setupComplete(this) && AppSettings.preferWireless(this) && method.wireless && canScan &&
+            dev.caraalink.ui.shouldAutoConnect(dev.caraalink.connection.ConnectionStateHolder.snapshot, remembered)
+        ) {
+            CarConnector.connect(this, method)
         }
     }
 
@@ -185,6 +210,7 @@ class MainActivity : ComponentActivity() {
         Log.i(TAG, "onNewIntent: action=${intent.action}")
         maybeAutoStartOnAttach(intent)
         maybeStartAaTls(intent)
+        maybeAutoConnectFromNotification(intent)
     }
 
 }
