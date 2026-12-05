@@ -122,7 +122,7 @@ class DeveloperToolsActivity : Activity() {
         startActivity(
             Intent.createChooser(
                 logger.shareFileIntent(file),
-                "Share DriveCast logs",
+                "Share HeadLink logs",
             )
         )
     }

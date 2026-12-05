@@ -6,7 +6,7 @@ import dev.caraalink.R
 
 /**
  * The app's own language, picked in Settings. Uses Android's per-app language: on Android 13+ the
- * system keeps it (and shows it in Settings → Apps → DriveCast → Language); on older phones AppCompat
+ * system keeps it (and shows it in Settings → Apps → HeadLink → Language); on older phones AppCompat
  * stores it (see AppLocalesMetadataHolderService in the manifest).
  */
 enum class AppLanguage(val tag: String, val label: Int) {

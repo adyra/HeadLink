@@ -493,7 +493,7 @@ private fun ConnectedContent(connection: ConnectionSnapshot, method: ConnectMeth
     }
 }
 
-/** True once DriveCast touch control is on in Accessibility; re-checked whenever the app comes back. */
+/** True once HeadLink touch control is on in Accessibility; re-checked whenever the app comes back. */
 @Composable
 fun rememberTouchControlOn(): Boolean {
     val context = LocalContext.current
@@ -523,7 +523,7 @@ private fun MirroringCard(context: android.content.Context) {
     if (!touchOn) TouchControlCard()
 }
 
-/** Asks the driver to turn on DriveCast touch control in Accessibility. */
+/** Asks the driver to turn on HeadLink touch control in Accessibility. */
 @Composable
 fun TouchControlCard() {
     val context = LocalContext.current

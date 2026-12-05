@@ -34,7 +34,7 @@ object AppSettings {
     fun setConnectMethod(context: Context, method: ConnectMethod) =
         prefs(context).edit().putString("connect_method", method.key).apply()
 
-    /** Opening DriveCast starts the wireless search on its own; a plugged-in cable still wins. */
+    /** Opening HeadLink starts the wireless search on its own; a plugged-in cable still wins. */
     fun preferWireless(context: Context): Boolean = prefs(context).getBoolean("prefer_wireless", true)
     fun setPreferWireless(context: Context, value: Boolean) = prefs(context).edit().putBoolean("prefer_wireless", value).apply()
 
@@ -45,7 +45,7 @@ object AppSettings {
     fun mirrorFill(context: Context): Boolean = prefs(context).getBoolean("mirror_fill", false)
     fun setMirrorFill(context: Context, value: Boolean) = prefs(context).edit().putBoolean("mirror_fill", value).apply()
 
-    /** The car's Bluetooth: when it connects, DriveCast starts looking for the car. Null when off. */
+    /** The car's Bluetooth: when it connects, HeadLink starts looking for the car. Null when off. */
     fun autoConnectBluetooth(context: Context): RememberedCar? {
         val p = prefs(context)
         val address = p.getString("auto_bt_address", null) ?: return null

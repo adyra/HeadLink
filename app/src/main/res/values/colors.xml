@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- DriveCast is dark only; these match ui/theme/Theme.kt. -->
+    <!-- HeadLink is dark only; these match ui/theme/Theme.kt. -->
     <color name="caraalink_background">#0B0D10</color>
     <color name="caraalink_primary">#6EA8FE</color>
     <color name="caraalink_primary_dark">#0B0D10</color>

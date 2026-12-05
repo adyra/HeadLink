@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.caraalink.R
 
-/** The DriveCast palette, straight from the design. The app is dark only. */
+/** The HeadLink palette, straight from the design. The app is dark only. */
 object DC {
     val Background = Color(0xFF0B0D10)
     val Card = Color(0xFF15181D)
@@ -142,9 +142,9 @@ private val Type = Typography(
     labelSmall = Base.labelSmall.inter().copy(fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 0.04.em),
 )
 
-/** DriveCast is dark only, like the design. */
+/** HeadLink is dark only, like the design. */
 @Composable
-fun DriveCastTheme(content: @Composable () -> Unit) {
+fun HeadLinkTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalStatusColors provides Status) {
         MaterialTheme(colorScheme = Scheme, typography = Type, content = content)
     }

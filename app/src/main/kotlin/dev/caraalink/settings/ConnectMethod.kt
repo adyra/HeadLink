@@ -2,7 +2,7 @@ package dev.caraalink.settings
 
 import dev.caraalink.wireless.HotspotLink
 
-/** The ways DriveCast can reach the car, in the order the "How to connect" screen lists them. */
+/** The ways HeadLink can reach the car, in the order the "How to connect" screen lists them. */
 enum class ConnectMethod(val key: String, val wireless: Boolean) {
     /** The car joins the phone's hotspot (the Suzuki XL7 way). */
     HOTSPOT("hotspot", true),

@@ -237,7 +237,7 @@ class CarDisplay(
         // Only one createVirtualDisplay per grant on Android 14+, so keep it and swap surfaces.
         // AUTO_MIRROR copies the phone screen instead of making a second display.
         mirrorDisplay = try {
-            p.createVirtualDisplay("DriveCast-mirror", side, side, dpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null)
+            p.createVirtualDisplay("HeadLink-mirror", side, side, dpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null)
         } catch (e: Exception) {
             logger.log("mirror capture failed: $e")
             null

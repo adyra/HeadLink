@@ -157,7 +157,7 @@ fun DcScreen(
     }
 }
 
-/** The DriveCast logo tile. */
+/** The HeadLink logo tile. */
 @Composable
 fun LogoTile(size: Dp = 32.dp, radius: Dp = 10.dp, iconSize: Dp = 18.dp) {
     Box(Modifier.size(size).clip(RoundedCornerShape(radius)).background(DC.Accent), contentAlignment = Alignment.Center) {

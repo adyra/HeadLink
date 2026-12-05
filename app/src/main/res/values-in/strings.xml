@@ -28,7 +28,7 @@
     <string name="home_choose_car">Pilih mobil lain</string>
     <string name="home_found_nearby">%1$s ditemukan di dekat sini</string>
     <string name="home_wifi_off_title">Nyalakan Wi-Fi</string>
-    <string name="home_wifi_off_body">DriveCast butuh Wi-Fi menyala untuk menjangkau mobil. Tidak perlu tersambung ke jaringan.</string>
+    <string name="home_wifi_off_body">HeadLink butuh Wi-Fi menyala untuk menjangkau mobil. Tidak perlu tersambung ke jaringan.</string>
     <string name="home_wifi_settings">Setelan Wi-Fi</string>
     <string name="home_disconnect">Putuskan</string>
     <string name="home_send_logs">Kirim log</string>
@@ -56,7 +56,7 @@
     <string name="setup_server_title">Jalankan server Android Auto</string>
     <string name="setup_server_body">Ketuk ⋮, lalu Start head unit server.</string>
     <string name="setup_car_title">Hubungkan ke mobil</string>
-    <string name="setup_car_body">Colokkan kabel, lalu pilih DriveCast dan Selalu. Atau hubungkan tanpa kabel.</string>
+    <string name="setup_car_body">Colokkan kabel, lalu pilih HeadLink dan Selalu. Atau hubungkan tanpa kabel.</string>
     <string name="nearby_title">Mobil di sekitar</string>
     <string name="hotspot_car_name">Mobil di hotspot ponsel saya</string>
     <string name="hotspot_car_note">Untuk layar mobil yang bisa tersambung ke Wi-Fi (Suzuki XL7)</string>
@@ -66,7 +66,7 @@
     <string name="nearby_your_car">Mobil kamu</string>
     <string name="nearby_hint">Tidak ada di daftar? Pastikan layar mobil menyala dan menampilkan halaman sambungan ponsel.</string>
     <string name="nearby_permission_title">Izinkan Perangkat di sekitar</string>
-    <string name="nearby_permission_body">DriveCast butuh izin Perangkat di sekitar untuk menemukan mobil kamu.</string>
+    <string name="nearby_permission_body">HeadLink butuh izin Perangkat di sekitar untuk menemukan mobil kamu.</string>
     <string name="settings_wireless_car">Mobil nirkabel</string>
     <string name="settings_forget">Lupakan</string>
     <string name="settings_updates">Cek pembaruan</string>
@@ -77,7 +77,7 @@
     <string name="help_tap_q">Android Auto perlu diketuk</string>
     <string name="help_tap_a">Server Android Auto berhenti saat ponsel dinyalakan ulang. Ketuk notifikasinya, lalu ⋮ → Start head unit server.</string>
     <string name="help_ask_q">Ponsel bertanya aplikasi mana yang dibuka</string>
-    <string name="help_ask_a">Pilih DriveCast, lalu Selalu. Ponsel tidak akan bertanya lagi.</string>
+    <string name="help_ask_a">Pilih HeadLink, lalu Selalu. Ponsel tidak akan bertanya lagi.</string>
     <string name="help_setup_again">Ulangi penyiapan</string>
     <string name="made_by">Berdasarkan AA Bridge oleh Ali Morgan</string>
     <string name="about_credit">dan CarAALink oleh JObersi10</string>
@@ -90,7 +90,7 @@
     <string name="fgs_stop">Berhenti</string>
     <string name="fgs_connected_wireless">Terhubung tanpa kabel ke %1$s</string>
     <string name="fgs_reconnecting_wireless">Menghubungkan ulang ke %1$s…</string>
-    <string name="wireless_open_to_reconnect">Buka DriveCast untuk menghubungkan ulang ke %1$s</string>
+    <string name="wireless_open_to_reconnect">Buka HeadLink untuk menghubungkan ulang ke %1$s</string>
     <string name="ring_ready">Siap</string>
     <string name="ring_searching">Mencari</string>
     <string name="ring_connecting">Menghubungkan</string>
@@ -107,18 +107,18 @@
     <!-- Redesigned Home and Settings -->
     <string name="version_label">Versi %1$s</string>
     <string name="home_connect_wirelessly">Hubungkan tanpa kabel</string>
-    <string name="home_cable_hint">Pakai kabel? Colokkan saja, DriveCast akan mulai sendiri.</string>
+    <string name="home_cable_hint">Pakai kabel? Colokkan saja, HeadLink akan mulai sendiri.</string>
     <string name="home_other_cars">Mobil nirkabel lain</string>
     <string name="home_cancel">Batal</string>
     <string name="home_searching_title">Mencari mobil kamu…</string>
-    <string name="home_connected_close">Aplikasi ini boleh ditutup. DriveCast tetap berjalan di latar belakang.</string>
+    <string name="home_connected_close">Aplikasi ini boleh ditutup. HeadLink tetap berjalan di latar belakang.</string>
     <string name="home_cable_disconnect">Cabut kabel untuk memutuskan.</string>
     <string name="home_hotspot_not_found_body">Pastikan hotspot ponsel menyala, mobil sudah tersambung ke hotspot itu, dan EasyConnection terbuka di layar mobil.</string>
     <string name="fix_title">Cara memperbaiki</string>
     <string name="fix_step1">Ketuk Buka Android Auto di bawah</string>
     <string name="fix_step2">Ketuk ⋮ di kanan atas</string>
     <string name="fix_step3">Ketuk Start head unit server</string>
-    <string name="fix_step4">Kembali ke DriveCast</string>
+    <string name="fix_step4">Kembali ke HeadLink</string>
     <string name="check_aa_ready">Android Auto siap</string>
     <string name="check_aa_off">Android Auto mati</string>
     <string name="check_hotspot_on">Hotspot ponsel menyala</string>
@@ -134,14 +134,14 @@
     <string name="settings_help_row">Bantuan dan pemecahan masalah</string>
     <string name="settings_section_app">Aplikasi</string>
 
-    <!-- DriveCast redesign (Dec 2026) -->
+    <!-- HeadLink redesign (Dec 2026) -->
     <string name="back">Kembali</string>
     <string name="splash_tagline">Android Auto di layar mobil kamu.\nTanpa dongle.</string>
     <string name="splash_checking">Memeriksa head unit server…</string>
 
     <string name="setup2_tag">Penyiapan</string>
     <string name="setup2_title">Ayo siapkan mobil kamu</string>
-    <string name="setup2_subtitle">Lakukan 2 langkah ini sekali saja. Setelah itu, DriveCast terhubung sendiri.</string>
+    <string name="setup2_subtitle">Lakukan 2 langkah ini sekali saja. Setelah itu, HeadLink terhubung sendiri.</string>
     <string name="setup2_steps_a11y">Langkah %1$d dari 2</string>
     <string name="setup2_dev_title">Buka setelan developer</string>
     <string name="setup2_dev_body">Di Android Auto, gulir ke bawah dan ketuk **Version** 10 kali, lalu konfirmasi.</string>
@@ -156,14 +156,14 @@
     <string name="setup2_auto_note">Kami akan lanjut sendiri begitu server berjalan.</string>
     <string name="setup2_check_again">Periksa lagi</string>
     <string name="setup2_done_title">Semua sudah siap</string>
-    <string name="setup2_done_body">DriveCast menemukan head unit server. Lain kali, cukup nyalakan mobil kamu.</string>
+    <string name="setup2_done_body">HeadLink menemukan head unit server. Lain kali, cukup nyalakan mobil kamu.</string>
     <string name="setup2_going_home">Menuju Beranda…</string>
     <string name="setup2_go_now">Lanjut sekarang</string>
 
     <string name="home2_ready">Siap terhubung</string>
     <string name="home2_step_car">Di **layar mobil**, buka **CarbitLink** atau **EasyConnection** dan tunggu layar sambungannya muncul.</string>
     <string name="home2_step_connect">Lalu ketuk **Hubungkan** di bawah.</string>
-    <string name="home2_step_plug">Colokkan ponsel ke **port USB utama** mobil. DriveCast akan mulai sendiri.</string>
+    <string name="home2_step_plug">Colokkan ponsel ke **port USB utama** mobil. HeadLink akan mulai sendiri.</string>
     <string name="home2_hotspot_off_sub">Nyalakan hotspot untuk koneksi nirkabel, atau colokkan kabel.</string>
     <string name="home2_hotspot_title">Nyalakan hotspot dulu</string>
     <string name="home2_hotspot_body">Mobil kamu tersambung ke hotspot ini untuk Android Auto nirkabel. Kembali ke sini setelahnya — kami lanjutkan sendiri.</string>
@@ -250,7 +250,7 @@
     <string name="connected2_car">Mobil</string>
     <string name="connected2_connection">Sambungan</string>
     <string name="connected2_since">Terhubung sejak</string>
-    <string name="connected2_note">DriveCast boleh ditutup. Aplikasi tetap bekerja di latar belakang.</string>
+    <string name="connected2_note">HeadLink boleh ditutup. Aplikasi tetap bekerja di latar belakang.</string>
     <string name="connected2_disconnect">Putuskan</string>
     <string name="connected2_unplug">Cabut kabel untuk memutuskan.</string>
     <string name="connected2_your_car">Mobil kamu</string>
@@ -276,12 +276,12 @@
     <string name="settings2_send_logs">Kirim log ke dukungan</string>
     <string name="settings2_saved_car">Tersimpan setelah sambungan pertama</string>
     <string name="bt_pick_title">Perangkat Bluetooth mana yang mobil kamu?</string>
-    <string name="bt_pick_body">Saat perangkat ini tersambung, DriveCast mulai mencari mobil kamu dengan cara terhubung yang kamu pilih.</string>
+    <string name="bt_pick_body">Saat perangkat ini tersambung, HeadLink mulai mencari mobil kamu dengan cara terhubung yang kamu pilih.</string>
     <string name="bt_none">Belum ada perangkat yang dipasangkan. Pasangkan ponsel dengan Bluetooth mobil dulu.</string>
-    <string name="bt_permission_needed">Izinkan Perangkat di sekitar agar DriveCast bisa melihat Bluetooth mobil kamu.</string>
+    <string name="bt_permission_needed">Izinkan Perangkat di sekitar agar HeadLink bisa melihat Bluetooth mobil kamu.</string>
     <string name="auto_connect_channel">Hubungkan otomatis</string>
     <string name="auto_connect_title">Mobil kamu menyala</string>
-    <string name="auto_connect_body">Ketuk untuk terhubung dengan DriveCast.</string>
+    <string name="auto_connect_body">Ketuk untuk terhubung dengan HeadLink.</string>
 
     <!-- Language -->
     <string name="settings2_language">Bahasa</string>
@@ -302,14 +302,14 @@
     <string name="mirror_on_body">Ketuk Android Auto di layar mobil, atau di bawah, untuk kembali.</string>
     <string name="mirror_back_to_aa">Kembali ke Android Auto</string>
     <string name="mirror_touch_title">Nyalakan kontrol sentuh</string>
-    <string name="mirror_touch_body">Agar ketukan di layar mobil berfungsi di ponsel. Di Aksesibilitas, buka **DriveCast touch control** lalu nyalakan.</string>
-    <string name="mirror_touch_restricted">Tidak bisa dinyalakan? Buka Info aplikasi DriveCast, ketuk ⋮, lalu **Izinkan setelan terbatas**.</string>
+    <string name="mirror_touch_body">Agar ketukan di layar mobil berfungsi di ponsel. Di Aksesibilitas, buka **HeadLink touch control** lalu nyalakan.</string>
+    <string name="mirror_touch_restricted">Tidak bisa dinyalakan? Buka Info aplikasi HeadLink, ketuk ⋮, lalu **Izinkan setelan terbatas**.</string>
     <string name="mirror_touch_button">Buka setelan Aksesibilitas</string>
     <string name="settings2_touch">Kontrol sentuh untuk layar ponsel</string>
     <string name="settings2_touch_on">Nyala · ketukan di mobil berfungsi di ponsel</string>
     <string name="settings2_touch_off">Mati · dibutuhkan untuk mengetuk layar ponsel dari mobil</string>
-    <string name="touch_service_label">DriveCast touch control</string>
-    <string name="touch_service_description">Ketukan dan usapan di layar mobil bisa mengontrol ponsel saat DriveCast menampilkan layar ponsel di mobil. DriveCast tidak membaca isi layar kamu.</string>
+    <string name="touch_service_label">HeadLink touch control</string>
+    <string name="touch_service_description">Ketukan dan usapan di layar mobil bisa mengontrol ponsel saat HeadLink menampilkan layar ponsel di mobil. HeadLink tidak membaca isi layar kamu.</string>
     <string name="mirror_warn_title">Gunakan hanya saat parkir</string>
     <string name="mirror_warn_body">Seluruh layar ponsel akan tampil di mobil, termasuk video. Jangan menonton atau memakainya sambil menyetir.</string>
     <string name="mirror_warn_ok">Tampilkan layar ponsel</string>

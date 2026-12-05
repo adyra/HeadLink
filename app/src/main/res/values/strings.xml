@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">DriveCast</string>
+    <string name="app_name" translatable="false">HeadLink</string>
 
     <string name="car_waiting_title">Start Android Auto on your phone</string>
     <string name="car_waiting_body">Open Android Auto, tap ⋮, then Start head unit server.</string>
@@ -31,7 +31,7 @@
     <string name="home_choose_car">Choose another car</string>
     <string name="home_found_nearby">Found %1$s nearby</string>
     <string name="home_wifi_off_title">Turn on Wi-Fi</string>
-    <string name="home_wifi_off_body">DriveCast needs Wi-Fi on to reach your car. You don\'t have to join a network.</string>
+    <string name="home_wifi_off_body">HeadLink needs Wi-Fi on to reach your car. You don\'t have to join a network.</string>
     <string name="home_wifi_settings">Wi-Fi settings</string>
     <string name="home_disconnect">Disconnect</string>
     <string name="home_send_logs">Send logs</string>
@@ -59,7 +59,7 @@
     <string name="setup_server_title">Start Android Auto\'s server</string>
     <string name="setup_server_body">Tap ⋮, then Start head unit server.</string>
     <string name="setup_car_title">Connect to your car</string>
-    <string name="setup_car_body">Plug in, then choose DriveCast and Always. Or connect without a cable.</string>
+    <string name="setup_car_body">Plug in, then choose HeadLink and Always. Or connect without a cable.</string>
     <string name="nearby_title">Nearby cars</string>
     <string name="hotspot_car_name">Car on my phone\'s hotspot</string>
     <string name="hotspot_car_note">For car screens that join a Wi-Fi network (Suzuki XL7)</string>
@@ -69,7 +69,7 @@
     <string name="nearby_your_car">Your car</string>
     <string name="nearby_hint">Not listed? Make sure the car screen is on and showing the phone-link page.</string>
     <string name="nearby_permission_title">Allow Nearby devices</string>
-    <string name="nearby_permission_body">DriveCast needs Nearby devices to find your car.</string>
+    <string name="nearby_permission_body">HeadLink needs Nearby devices to find your car.</string>
     <string name="settings_wireless_car">Wireless car</string>
     <string name="settings_forget">Forget</string>
     <string name="settings_updates">Check for updates</string>
@@ -80,7 +80,7 @@
     <string name="help_tap_q">Android Auto needs a tap</string>
     <string name="help_tap_a">Android Auto\'s server stops when your phone restarts. Tap the notification, then ⋮ → Start head unit server.</string>
     <string name="help_ask_q">My phone asks which app to open</string>
-    <string name="help_ask_a">Choose DriveCast, then Always. It won\'t ask again.</string>
+    <string name="help_ask_a">Choose HeadLink, then Always. It won\'t ask again.</string>
     <string name="help_setup_again">Run setup again</string>
     <string name="made_by">Based on AA Bridge by Ali Morgan</string>
     <string name="about_credit">and CarAALink by JObersi10</string>
@@ -93,7 +93,7 @@
     <string name="fgs_stop">Stop</string>
     <string name="fgs_connected_wireless">Connected wirelessly to %1$s</string>
     <string name="fgs_reconnecting_wireless">Reconnecting to %1$s…</string>
-    <string name="wireless_open_to_reconnect">Open DriveCast to reconnect to %1$s</string>
+    <string name="wireless_open_to_reconnect">Open HeadLink to reconnect to %1$s</string>
     <string name="ring_ready">Ready</string>
     <string name="ring_searching">Searching</string>
     <string name="ring_connecting">Connecting</string>
@@ -111,7 +111,7 @@
     <!-- Redesigned Home and Settings -->
     <string name="version_label">Version %1$s</string>
     <string name="home_connect_wirelessly">Connect wirelessly</string>
-    <string name="home_cable_hint">Using a cable? Plug it in and DriveCast starts by itself.</string>
+    <string name="home_cable_hint">Using a cable? Plug it in and HeadLink starts by itself.</string>
     <string name="home_other_cars">Other wireless cars</string>
     <string name="home_cancel">Cancel</string>
     <string name="home_searching_title">Looking for your car…</string>
@@ -122,7 +122,7 @@
     <string name="fix_step1">Tap Open Android Auto below</string>
     <string name="fix_step2">Tap ⋮ at the top right</string>
     <string name="fix_step3">Tap Start head unit server</string>
-    <string name="fix_step4">Come back to DriveCast</string>
+    <string name="fix_step4">Come back to HeadLink</string>
     <string name="check_aa_ready">Android Auto ready</string>
     <string name="check_aa_off">Android Auto is off</string>
     <string name="check_hotspot_on">Phone hotspot on</string>
@@ -138,14 +138,14 @@
     <string name="settings_help_row">Help and troubleshooting</string>
     <string name="settings_section_app">App</string>
 
-    <!-- DriveCast redesign (Dec 2026) -->
+    <!-- HeadLink redesign (Dec 2026) -->
     <string name="back">Back</string>
     <string name="splash_tagline">Android Auto on your car screen.\nNo dongle needed.</string>
     <string name="splash_checking">Checking head unit server…</string>
 
     <string name="setup2_tag">Setup</string>
     <string name="setup2_title">Let\'s get your car ready</string>
-    <string name="setup2_subtitle">Do these 2 steps once. After that, DriveCast connects on its own.</string>
+    <string name="setup2_subtitle">Do these 2 steps once. After that, HeadLink connects on its own.</string>
     <string name="setup2_steps_a11y">Step %1$d of 2</string>
     <string name="setup2_dev_title">Unlock developer settings</string>
     <string name="setup2_dev_body">In Android Auto, scroll down and tap **Version** 10 times, then confirm.</string>
@@ -160,14 +160,14 @@
     <string name="setup2_auto_note">We\'ll move on by ourselves once the server is running.</string>
     <string name="setup2_check_again">Check again</string>
     <string name="setup2_done_title">You\'re all set</string>
-    <string name="setup2_done_body">DriveCast found the head unit server. Next time, just start your car.</string>
+    <string name="setup2_done_body">HeadLink found the head unit server. Next time, just start your car.</string>
     <string name="setup2_going_home">Taking you to Home…</string>
     <string name="setup2_go_now">Go now</string>
 
     <string name="home2_ready">Ready to connect</string>
     <string name="home2_step_car">On your **car screen**, open **CarbitLink** or **EasyConnection** and wait for its connection screen.</string>
     <string name="home2_step_connect">Then tap **Connect** below.</string>
-    <string name="home2_step_plug">Plug your phone into the car\'s **main USB port**. DriveCast starts by itself.</string>
+    <string name="home2_step_plug">Plug your phone into the car\'s **main USB port**. HeadLink starts by itself.</string>
     <string name="home2_hotspot_off_sub">Turn on your hotspot to go wireless, or plug in a cable.</string>
     <string name="home2_hotspot_title">Turn on your hotspot first</string>
     <string name="home2_hotspot_body">Your car connects to it for wireless Android Auto. Come back here after — we\'ll continue on our own.</string>
@@ -254,7 +254,7 @@
     <string name="connected2_car">Car</string>
     <string name="connected2_connection">Connection</string>
     <string name="connected2_since">Connected since</string>
-    <string name="connected2_note">You can close DriveCast. It keeps working in the background.</string>
+    <string name="connected2_note">You can close HeadLink. It keeps working in the background.</string>
     <string name="connected2_disconnect">Disconnect</string>
     <string name="connected2_unplug">Unplug the cable to disconnect.</string>
     <string name="connected2_your_car">Your car</string>
@@ -280,12 +280,12 @@
     <string name="settings2_send_logs">Send logs to support</string>
     <string name="settings2_saved_car">Saved after your first connection</string>
     <string name="bt_pick_title">Which Bluetooth device is your car?</string>
-    <string name="bt_pick_body">When it connects, DriveCast starts looking for your car using your connection method.</string>
+    <string name="bt_pick_body">When it connects, HeadLink starts looking for your car using your connection method.</string>
     <string name="bt_none">No paired devices yet. Pair your phone with the car\'s Bluetooth first.</string>
-    <string name="bt_permission_needed">Allow Nearby devices so DriveCast can see your car\'s Bluetooth.</string>
+    <string name="bt_permission_needed">Allow Nearby devices so HeadLink can see your car\'s Bluetooth.</string>
     <string name="auto_connect_channel">Auto-connect</string>
     <string name="auto_connect_title">Your car is on</string>
-    <string name="auto_connect_body">Tap to connect with DriveCast.</string>
+    <string name="auto_connect_body">Tap to connect with HeadLink.</string>
 
     <!-- Language. The language names are always shown in their own language. -->
     <string name="settings2_language">Language</string>
@@ -308,14 +308,14 @@
     <string name="mirror_on_body">Tap Android Auto on the car screen, or below, to go back.</string>
     <string name="mirror_back_to_aa">Back to Android Auto</string>
     <string name="mirror_touch_title">Turn on touch control</string>
-    <string name="mirror_touch_body">So taps on the car screen work on your phone. In Accessibility, open **DriveCast touch control** and turn it on.</string>
-    <string name="mirror_touch_restricted">Greyed out? Open DriveCast\'s App info, tap ⋮, then **Allow restricted settings**.</string>
+    <string name="mirror_touch_body">So taps on the car screen work on your phone. In Accessibility, open **HeadLink touch control** and turn it on.</string>
+    <string name="mirror_touch_restricted">Greyed out? Open HeadLink\'s App info, tap ⋮, then **Allow restricted settings**.</string>
     <string name="mirror_touch_button">Open Accessibility settings</string>
     <string name="settings2_touch">Touch control for phone screen</string>
     <string name="settings2_touch_on">On · car taps work on the mirrored phone</string>
     <string name="settings2_touch_off">Off · needed to tap the mirrored phone from the car</string>
-    <string name="touch_service_label">DriveCast touch control</string>
-    <string name="touch_service_description">Lets taps and swipes on your car screen control your phone while DriveCast shows the phone screen on the car. DriveCast doesn\'t read what\'s on your screen.</string>
+    <string name="touch_service_label">HeadLink touch control</string>
+    <string name="touch_service_description">Lets taps and swipes on your car screen control your phone while HeadLink shows the phone screen on the car. HeadLink doesn\'t read what\'s on your screen.</string>
     <string name="mirror_warn_title">Use only when parked</string>
     <string name="mirror_warn_body">Your whole phone screen will show on the car, including videos. Don\'t watch or use it while driving.</string>
     <string name="mirror_warn_ok">Show phone screen</string>

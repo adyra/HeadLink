@@ -39,7 +39,7 @@ import dev.caraalink.settings.AppSettings
 import dev.caraalink.settings.ConnectMethod
 import dev.caraalink.ui.theme.DC
 
-/** Pick how DriveCast reaches the car; the pick is remembered. */
+/** Pick how HeadLink reaches the car; the pick is remembered. */
 @Composable
 fun ChooseMethodScreen(onBack: () -> Unit) {
     val context = LocalContext.current

@@ -9,7 +9,7 @@ import dev.caraalink.settings.AppSettings
 
 /**
  * "Connect automatically": the phone is paired with the car for audio, so the car's Bluetooth
- * connecting means the car just turned on. Then DriveCast starts looking for it.
+ * connecting means the car just turned on. Then HeadLink starts looking for it.
  */
 class CarBluetoothReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

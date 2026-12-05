@@ -222,7 +222,7 @@ class MirrorPresentation(
     ).toInt()
 
     private companion object {
-        // DriveCast's palette (ui/theme/Theme.kt DC).
+        // HeadLink's palette (ui/theme/Theme.kt DC).
         val BACKGROUND = Color.parseColor("#0B0D10")
         val SURFACE = Color.parseColor("#1C2027")
         val ACCENT = Color.parseColor("#6EA8FE")
