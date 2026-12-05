@@ -247,8 +247,15 @@ class HotspotLink(
                         val host = s.host as? Inet4Address ?: return
                         logger.log("hotspot mDNS: '${s.serviceName}' at ${host.hostAddress}:${s.port}")
                         if (s.port > 0) mdnsPorts[host.hostAddress!!] = s.port
-                        val local = interfaces().firstOrNull { sameSubnet(it.address, host, it.prefix) }?.address
-                        report(host.hostAddress!!, local, "mDNS")
+                        // The car may be on the other network (hotspot vs. Wi-Fi) than the chosen method expects;
+                        // telling it an address it can't reach got no connect-back, so answer from the network it is on.
+                        val mine = interfaces().firstOrNull { sameSubnet(it.address, host, it.prefix) }
+                        val other = if (mine != null) null else (if (sameWifi) hotspotInterfaces() else wifiInterfaces())
+                            .firstOrNull { sameSubnet(it.address, host, it.prefix) }
+                        if (other != null) {
+                            logger.log("$tag: car ${host.hostAddress} is on ${other.name}, not this method's network -- using it anyway")
+                        }
+                        report(host.hostAddress!!, (mine ?: other)?.address, "mDNS")
                     }
                 })
             }
