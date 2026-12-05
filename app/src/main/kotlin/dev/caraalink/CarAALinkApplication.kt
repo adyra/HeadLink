@@ -45,6 +45,8 @@ class CarAALinkApplication : Application() {
         }.getOrDefault("not installed")
         logger.log("phone=${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} android=${android.os.Build.VERSION.RELEASE} " +
             "sdk=${android.os.Build.VERSION.SDK_INT} androidAuto=$androidAuto")
+        // A log that just stops mid-drive means the phone closed the app; say why it did.
+        dev.caraalink.diagnostics.ExitReasons.logSinceLastRun(this, logger)
     }
 
     /**

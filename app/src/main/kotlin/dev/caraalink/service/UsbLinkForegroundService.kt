@@ -89,6 +89,8 @@ class UsbLinkForegroundService : Service() {
     private var wirelessStreamed = false
     private var wirelessTimeout: Runnable? = null
     private var reconnectUntil = 0L
+    /** The cable session got as far as showing Android Auto, so losing it is worth telling the driver. */
+    private var cableStreamed = false
 
     private val stateListener: (ConnectionSnapshot) -> Unit = {
         updateNotification(it)
@@ -97,7 +99,11 @@ class UsbLinkForegroundService : Service() {
             handler.post { onWirelessStreaming() }
         }
         if (it.phase == ConnectionPhase.STREAMING) {
-            handler.post { transportReconnectAttempts = 0 }
+            handler.post {
+                transportReconnectAttempts = 0
+                if (it.link == CarLink.CABLE) cableStreamed = true
+                cancelCableLost()
+            }
             AppSettings.setCarConnectedOnce(this)
         }
     }
@@ -250,6 +256,9 @@ class UsbLinkForegroundService : Service() {
                 if (session !== s) return@post
                 session = null
                 if (!stopping && isTransportIoFailure(reason) && pendingAccessory != null) {
+                    // The car stopped answering on USB mid-drive; it often doesn't come back by itself.
+                    if (cableStreamed) notifyCableLost()
+                    cableStreamed = false
                     scheduleTransportReconnect()
                 } else {
                     stopSelfCleanly()
@@ -579,6 +588,34 @@ class UsbLinkForegroundService : Service() {
         runCatching { getSystemService(NotificationManager::class.java).notify(OPEN_TO_RECONNECT_ID, n) }
     }
 
+    /**
+     * Shown when a working cable link breaks (the car's USB went quiet, often a loose cable or the
+     * head unit restarting). Reconnecting by itself rarely works then; replugging does.
+     */
+    private fun notifyCableLost() {
+        phoneLog.log("cable link lost -- asking the driver to replug")
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(CABLE_LOST_CHANNEL_ID, getString(R.string.cable_lost_channel), NotificationManager.IMPORTANCE_HIGH),
+        )
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val n = NotificationCompat.Builder(this, CABLE_LOST_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_bridge)
+            .setContentTitle(getString(R.string.cable_lost_title))
+            .setContentText(getString(R.string.cable_lost_body))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.cable_lost_body)))
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        runCatching { nm.notify(CABLE_LOST_ID, n) }
+    }
+
+    private fun cancelCableLost() {
+        runCatching { getSystemService(NotificationManager::class.java).cancel(CABLE_LOST_ID) }
+    }
+
     /** Transport-level read/write failure, as opposed to a clean close or a real unplug. */
     private fun isTransportIoFailure(reason: String): Boolean =
         reason.contains("read failed", ignoreCase = true) || reason.contains("write failed", ignoreCase = true) ||
@@ -713,6 +750,8 @@ class UsbLinkForegroundService : Service() {
         /** QDLink ignores a cable session within 6 s of the last one (Shams-eldin's Emgrand Auto, from QDLink's code). */
         private val QD_RECONNECT_DELAYS_MS = longArrayOf(6_000, 6_000, 10_000, 30_000, 60_000)
         private const val OPEN_TO_RECONNECT_ID = 4
+        private const val CABLE_LOST_ID = 7
+        private const val CABLE_LOST_CHANNEL_ID = "cable_lost"
         private const val SEARCH_TIMEOUT_MS = 30_000L
         private const val HOTSPOT_SEARCH_TIMEOUT_MS = 120_000L
         private const val CONNECT_TIMEOUT_MS = 30_000L

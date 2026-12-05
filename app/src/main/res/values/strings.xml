@@ -321,4 +321,7 @@
     <string name="mirror_warn_ok">Show phone screen</string>
     <string name="mirror_warn_dont_show">Don\'t show this again</string>
     <string name="mirror_car_notice">Phone screen · use only when parked</string>
+    <string name="cable_lost_title">Car connection lost</string>
+    <string name="cable_lost_body">Unplug the cable from the car and plug it back in. HeadLink starts again by itself.</string>
+    <string name="cable_lost_channel">Car connection lost</string>
 </resources>
