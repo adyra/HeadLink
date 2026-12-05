@@ -12,6 +12,7 @@ import android.os.SystemClock
 import android.view.Display
 import dev.caraalink.diagnostics.DiagnosticLogger
 import dev.caraalink.mirror.PhoneTouchService
+import dev.caraalink.settings.AppSettings
 import android.view.MotionEvent
 import android.view.Surface
 import android.view.WindowManager
@@ -47,19 +48,36 @@ class CarDisplay(
     private var mirrorDisplay: VirtualDisplay? = null
     private var lastMirrorPortrait: Boolean? = null
 
-    /** Rebuilds the mirror when the phone turns, so a landscape video fills the car screen. */
+    /**
+     * Rebuilds the mirror when the phone turns, so the picture fills the car screen's height
+     * upright and its width sideways.
+     */
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) {}
         override fun onDisplayRemoved(displayId: Int) {}
         override fun onDisplayChanged(displayId: Int) {
-            if (displayId != Display.DEFAULT_DISPLAY || mode != Mode.MIRROR) return
-            val phone = phoneSize()
-            val portrait = phone.y >= phone.x
-            // Fires for brightness and refresh-rate changes too; only rebuild on a real turn.
-            if (lastMirrorPortrait == portrait) return
-            lastMirrorPortrait = portrait
-            showCurrent()
+            if (displayId == Display.DEFAULT_DISPLAY) checkTurn()
         }
+    }
+
+    /** Some phones (MIUI) don't always report a turn, so check every second while mirroring too. */
+    private val turnCheck = object : Runnable {
+        override fun run() {
+            if (mode != Mode.MIRROR) return
+            checkTurn()
+            main.postDelayed(this, TURN_CHECK_MS)
+        }
+    }
+
+    private fun checkTurn() {
+        if (mode != Mode.MIRROR) return
+        val phone = phoneSize()
+        val portrait = phone.y >= phone.x
+        // The listener fires for brightness and refresh-rate changes too; only rebuild on a real turn.
+        if (lastMirrorPortrait == portrait) return
+        lastMirrorPortrait = portrait
+        logger.log("mirror: phone turned ${if (portrait) "upright" else "sideways"} (${phone.x}x${phone.y})")
+        showCurrent()
     }
 
     init {
@@ -87,12 +105,15 @@ class CarDisplay(
         }, main)
         mode = Mode.MIRROR
         showCurrent()
+        main.removeCallbacks(turnCheck)
+        main.postDelayed(turnCheck, TURN_CHECK_MS)
     }
 
     /** Stops capturing; the caller shows something else next. */
     fun endMirror() = main.post { stopProjection() }
 
     private fun stopProjection() {
+        main.removeCallbacks(turnCheck)
         mirrorDisplay?.release()
         mirrorDisplay = null
         val p = projection
@@ -182,38 +203,46 @@ class CarDisplay(
     private fun mirrorPresentation(display: Display): Presentation {
         val phone = phoneSize()
         lastMirrorPortrait = phone.y >= phone.x
-        // Half resolution is plenty for a 720p car screen and halves the encoder's work.
+        // Half resolution is plenty for a 600-line car screen.
         val mw = phone.x / 2
         val mh = phone.y / 2
+        // The capture is a square as long as the phone's long side, and never resized: Android fits
+        // the phone screen inside it upright or sideways, and the car view shows just that part.
+        // Resizing the capture on a turn left a small picture on some phones (MIUI).
+        val side = maxOf(mw, mh)
         return MirrorPresentation(
-            context, display, mw, mh,
+            context, display, mw, mh, side,
             onExit = onLeaveMirror,
             onPhoneBack = { PhoneTouchService.instance?.back() ?: logger.log("phone back ignored: touch control is off") },
-            onSurface = { s -> attachMirror(s, mw, mh) },
+            onSurface = { s -> attachMirror(s, side, mw, mh) },
             onPhoneStroke = { x1, y1, x2, y2, ms -> replayOnPhone(x1, y1, x2, y2, ms) },
+            initialFill = AppSettings.mirrorFill(context),
+            onFillChanged = { fill ->
+                AppSettings.setMirrorFill(context, fill)
+                logger.log("mirror: ${if (fill) "fill (sides cropped)" else "fit (whole screen)"}")
+            },
         )
     }
 
-    private fun attachMirror(surface: Surface?, w: Int, h: Int) {
+    private fun attachMirror(surface: Surface?, side: Int, w: Int, h: Int) {
         val p = projection ?: return
-        val dpi = context.resources.displayMetrics.densityDpi / 2
         val existing = mirrorDisplay
         if (existing != null) {
-            // A turn rebuilds the view at the new size; resize the live capture to match.
-            existing.resize(w, h, dpi)
             existing.surface = surface
+            if (surface != null) logger.log("mirroring phone screen at ${w}x$h (capture ${side}x$side)")
             return
         }
         if (surface == null) return
+        val dpi = context.resources.displayMetrics.densityDpi / 2
         // Only one createVirtualDisplay per grant on Android 14+, so keep it and swap surfaces.
         // AUTO_MIRROR copies the phone screen instead of making a second display.
         mirrorDisplay = try {
-            p.createVirtualDisplay("DriveCast-mirror", w, h, dpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null)
+            p.createVirtualDisplay("DriveCast-mirror", side, side, dpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null)
         } catch (e: Exception) {
             logger.log("mirror capture failed: $e")
             null
         }
-        logger.log("mirroring phone screen at ${w}x$h")
+        logger.log("mirroring phone screen at ${w}x$h (capture ${side}x$side)")
     }
 
     private fun replayOnPhone(x1: Float, y1: Float, x2: Float, y2: Float, ms: Long) {
@@ -253,3 +282,6 @@ class CarDisplay(
         carDisplay = null
     }
 }
+
+/** How often to look for a phone turn the system didn't report while mirroring. */
+private const val TURN_CHECK_MS = 1_000L

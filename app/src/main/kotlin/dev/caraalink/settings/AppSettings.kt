@@ -41,6 +41,9 @@ object AppSettings {
     /** "Don't show again" on the parked-only warning before mirroring. */
     fun skipMirrorWarning(context: Context): Boolean = prefs(context).getBoolean("skip_mirror_warning", false)
     fun setSkipMirrorWarning(context: Context, value: Boolean) = prefs(context).edit().putBoolean("skip_mirror_warning", value).apply()
+    /** A sideways phone screen covers the whole car screen, cropping its sides, instead of fitting with bars. */
+    fun mirrorFill(context: Context): Boolean = prefs(context).getBoolean("mirror_fill", false)
+    fun setMirrorFill(context: Context, value: Boolean) = prefs(context).edit().putBoolean("mirror_fill", value).apply()
 
     /** The car's Bluetooth: when it connects, DriveCast starts looking for the car. Null when off. */
     fun autoConnectBluetooth(context: Context): RememberedCar? {

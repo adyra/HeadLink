@@ -23,7 +23,8 @@ Prefer wireless: opening DriveCast reconnects to a car it reached wirelessly bef
 
 Phone screen on the car: while connected, tap Show phone screen on the car (on the phone, or on the car's Closed screen)
 and allow Android's screen-capture prompt. The car shows the whole phone screen, for apps Android Auto doesn't have;
-tap Android Auto on the car to go back. For car taps to work on the phone, turn on DriveCast touch control once in the
+tap Android Auto on the car to go back. The buttons on the car's left edge hide after a few seconds (tap the › tab to
+bring them back); with the phone sideways, Fill covers the whole car screen by cropping the sides. For car taps to work on the phone, turn on DriveCast touch control once in the
 phone's Accessibility settings (Settings → Connection → Touch control). Taps and swipes only; use it when parked.
 Ported from CarAALink's mirroring, which AA Bridge had removed.
 

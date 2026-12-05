@@ -299,6 +299,8 @@
     <string name="mirror_ask_body">Tap, then Start, to allow it.</string>
     <string name="mirror_car_exit">Android Auto</string>
     <string name="mirror_car_back">Back</string>
+    <string name="mirror_car_fill">Fill</string>
+    <string name="mirror_car_fit">Fit</string>
     <string name="car_show_phone_screen">Show phone screen</string>
     <string name="mirror_show">Show phone screen on the car</string>
     <string name="mirror_show_hint">Mirrors everything on your phone, like video apps Android Auto doesn\'t have. Use it only when parked.</string>

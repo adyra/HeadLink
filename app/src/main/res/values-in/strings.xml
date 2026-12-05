@@ -293,6 +293,8 @@
     <string name="mirror_ask_body">Ketuk, lalu Mulai, untuk mengizinkan.</string>
     <string name="mirror_car_exit">Android Auto</string>
     <string name="mirror_car_back">Kembali</string>
+    <string name="mirror_car_fill">Penuh</string>
+    <string name="mirror_car_fit">Pas</string>
     <string name="car_show_phone_screen">Tampilkan layar ponsel</string>
     <string name="mirror_show">Tampilkan layar ponsel di mobil</string>
     <string name="mirror_show_hint">Menampilkan semua isi ponsel, seperti aplikasi video yang tidak ada di Android Auto. Gunakan hanya saat parkir.</string>
