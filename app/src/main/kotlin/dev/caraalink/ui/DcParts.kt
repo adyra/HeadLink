@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -91,10 +93,6 @@ private fun strokeIcon(name: String, vararg paths: String, width: Float = 2f): I
 }
 
 object DcIcons {
-    val Logo by lazy {
-        strokeIcon("logo", "M3 17a4 4 0 0 1 4 4M3 13a8 8 0 0 1 8 8M3 9a12 12 0 0 1 12 12",
-            "M3 7V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4", width = 2.2f)
-    }
     val Sliders by lazy {
         strokeIcon("sliders", "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12", circle(16f, 6f, 2f), circle(10f, 12f, 2f), circle(18f, 18f, 2f))
     }
@@ -157,13 +155,20 @@ fun DcScreen(
     }
 }
 
-/** The HeadLink logo tile. */
+/** The HeadLink logo tile: the app icon's linked phone and car screen on its dark background. */
 @Composable
-fun LogoTile(size: Dp = 32.dp, radius: Dp = 10.dp, iconSize: Dp = 18.dp) {
-    Box(Modifier.size(size).clip(RoundedCornerShape(radius)).background(DC.Accent), contentAlignment = Alignment.Center) {
-        Icon(DcIcons.Logo, contentDescription = null, tint = DC.OnAccent, modifier = Modifier.size(iconSize))
+fun LogoTile(size: Dp = 32.dp, radius: Dp = 10.dp, iconSize: Dp = 20.dp) {
+    val shape = RoundedCornerShape(radius)
+    Box(
+        Modifier.size(size).clip(shape).background(LogoBackground).border(1.dp, DC.CardBorder, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(iconSize))
     }
 }
+
+/** The launcher icon's background (res/values/colors.xml ic_launcher_background). */
+private val LogoBackground = Color(0xFF0B0D10)
 
 /** Logo and name on the left; [trailing] on the right. */
 @Composable

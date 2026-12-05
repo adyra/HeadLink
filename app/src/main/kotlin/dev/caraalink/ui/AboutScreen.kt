@@ -34,17 +34,7 @@ fun AboutScreen(onBack: () -> Unit) {
     SubScreen(stringResource(R.string.settings_about), onBack) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Spacer(Modifier.height(24.dp))
-            Box(
-                Modifier.size(72.dp).background(Dash.GlowTeal, RoundedCornerShape(22.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_stat_bridge),
-                    contentDescription = null,
-                    tint = Dash.Teal,
-                    modifier = Modifier.size(42.dp),
-                )
-            }
+            LogoTile(72.dp, 22.dp, 46.dp)
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, color = Dash.Text)
             Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodyLarge, color = Dash.Muted)

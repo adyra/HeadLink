@@ -79,7 +79,7 @@ fun SplashScreen(onChecked: (serverRunning: Boolean) -> Unit) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 PulseRings(240.dp, count = 3, periodMs = 2800) {
                     Box(Modifier.size(124.dp).clip(RoundedCornerShape(36.dp)).background(DC.AccentSurface), contentAlignment = Alignment.Center) {
-                        LogoTile(104.dp, 30.dp, 56.dp)
+                        LogoTile(104.dp, 30.dp, 64.dp)
                     }
                 }
                 Spacer(Modifier.height(28.dp))
