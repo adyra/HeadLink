@@ -23,10 +23,10 @@ import dev.caraalink.R
 
 /**
  * Car-side view while the phone screen is mirrored: the phone screen as large as it fits, with a
- * rail floating on the left -- "Android Auto" (leave mirroring), Back (the phone's Back) and, when
- * the phone is sideways, Fit/Fill. The rail hides after a few seconds; a tab on the edge brings it back. Touches on
- * the phone area are reported as 0..1 fractions so they can be replayed on the real screen.
- * Based on CarAALink's MirrorPresentation.
+ * rail floating on the left -- "Android Auto" (leave mirroring) and, when the phone is sideways,
+ * Fit/Fill. The rail hides after a few seconds (or on a tap on the picture); a tab on the edge
+ * brings it back. Car taps don't reach the phone yet: that needed an accessibility service, which
+ * Play Protect blocks on sideloaded apps. Based on CarAALink's MirrorPresentation.
  */
 class MirrorPresentation(
     context: Context,
@@ -36,17 +36,12 @@ class MirrorPresentation(
     /** The capture is this size square, with the phone screen centred inside it. */
     private val captureSide: Int,
     private val onExit: () -> Unit,
-    private val onPhoneBack: () -> Unit,
     private val onSurface: (Surface?) -> Unit,
-    private val onPhoneStroke: (x1: Float, y1: Float, x2: Float, y2: Float, durationMs: Long) -> Unit,
     initialFill: Boolean = false,
     private val onFillChanged: (Boolean) -> Unit = {},
 ) : Presentation(context, display) {
 
     private var surface: Surface? = null
-    private var downX = 0f
-    private var downY = 0f
-    private var downAt = 0L
     private var fill = initialFill
     private lateinit var area: FrameLayout
     private lateinit var texture: TextureView
@@ -77,17 +72,9 @@ class MirrorPresentation(
             }
             override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
         }
-        // The view shows the whole square capture; turn the touch into a fraction of the phone
-        // screen in its middle, so it stays right when the view is cropped (Fill) or larger than the car.
-        texture.setOnTouchListener { v, ev ->
-            val cw = v.width * phoneWidth.toFloat() / captureSide
-            val ch = v.height * phoneHeight.toFloat() / captureSide
-            val nx = ((ev.x - (v.width - cw) / 2) / cw).coerceIn(0f, 1f)
-            val ny = ((ev.y - (v.height - ch) / 2) / ch).coerceIn(0f, 1f)
-            when (ev.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { downX = nx; downY = ny; downAt = ev.eventTime; if (rail.visibility == View.VISIBLE) setRailShown(false) }
-                MotionEvent.ACTION_UP -> onPhoneStroke(downX, downY, nx, ny, (ev.eventTime - downAt).coerceIn(30, 1500))
-            }
+        // A tap on the picture just tucks the rail away.
+        texture.setOnTouchListener { _, ev ->
+            if (ev.actionMasked == MotionEvent.ACTION_DOWN && rail.visibility == View.VISIBLE) setRailShown(false)
             true
         }
         area.addView(texture, FrameLayout.LayoutParams(0, 0, Gravity.CENTER))
@@ -131,7 +118,6 @@ class MirrorPresentation(
             setBackgroundColor(RAIL_BG)
             isClickable = true // keeps taps on the rail's background off the phone picture
             addView(railButton("‹", R.string.mirror_car_exit, ACCENT, onExit))
-            addView(railButton("↶", R.string.mirror_car_back, Color.WHITE) { onPhoneBack(); setRailShown(true) }, gap())
             // Fill only makes sense sideways: cropping an upright phone would hide most of it.
             if (landscape) addView(fillButton(), gap())
         }

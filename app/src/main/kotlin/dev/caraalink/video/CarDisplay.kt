@@ -11,7 +11,6 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.Display
 import dev.caraalink.diagnostics.DiagnosticLogger
-import dev.caraalink.mirror.PhoneTouchService
 import dev.caraalink.settings.AppSettings
 import android.view.MotionEvent
 import android.view.Surface
@@ -213,9 +212,7 @@ class CarDisplay(
         return MirrorPresentation(
             context, display, mw, mh, side,
             onExit = onLeaveMirror,
-            onPhoneBack = { PhoneTouchService.instance?.back() ?: logger.log("phone back ignored: touch control is off") },
             onSurface = { s -> attachMirror(s, side, mw, mh) },
-            onPhoneStroke = { x1, y1, x2, y2, ms -> replayOnPhone(x1, y1, x2, y2, ms) },
             initialFill = AppSettings.mirrorFill(context),
             onFillChanged = { fill ->
                 AppSettings.setMirrorFill(context, fill)
@@ -243,15 +240,6 @@ class CarDisplay(
             null
         }
         logger.log("mirroring phone screen at ${w}x$h (capture ${side}x$side)")
-    }
-
-    private fun replayOnPhone(x1: Float, y1: Float, x2: Float, y2: Float, ms: Long) {
-        val touch = PhoneTouchService.instance ?: run {
-            logger.log("car tap ignored: touch control is off")
-            return
-        }
-        val phone = phoneSize()
-        touch.stroke(x1 * phone.x, y1 * phone.y, x2 * phone.x, y2 * phone.y, ms)
     }
 
     @Suppress("DEPRECATION")

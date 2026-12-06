@@ -24,8 +24,9 @@ Prefer wireless: opening HeadLink reconnects to a car it reached wirelessly befo
 Phone screen on the car: while connected, tap Show phone screen on the car (on the phone, or on the car's Closed screen)
 and allow Android's screen-capture prompt. The car shows the whole phone screen, for apps Android Auto doesn't have;
 tap Android Auto on the car to go back. The buttons on the car's left edge hide after a few seconds (tap the › tab to
-bring them back); with the phone sideways, Fill covers the whole car screen by cropping the sides. For car taps to work on the phone, turn on HeadLink touch control once in the
-phone's Accessibility settings (Settings → Connection → Touch control). Taps and swipes only; use it when parked.
+bring them back); with the phone sideways, Fill covers the whole car screen by cropping the sides. You control it
+from the phone: taps on the car screen don't reach the phone yet (that used an accessibility service, which Play Protect
+blocks on sideloaded apps; a Shizuku-based version is planned). Use it only when parked.
 Ported from CarAALink's mirroring, which AA Bridge had removed.
 
 Languages: English and Bahasa Indonesia. HeadLink follows the phone's language, or pick one in Settings → Language

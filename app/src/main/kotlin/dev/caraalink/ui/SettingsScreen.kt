@@ -57,7 +57,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.caraalink.R
-import dev.caraalink.mirror.PhoneTouchService
 import dev.caraalink.settings.AppLanguage
 import dev.caraalink.settings.AppSettings
 import dev.caraalink.settings.ConnectMethod
@@ -250,19 +249,6 @@ private fun ConnectionToggles() {
                 val p = btPermission()
                 if (p == null || context.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED) picking = true else ask.launch(p)
             }
-        }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(DC.Divider))
-        val touchOn = rememberTouchControlOn()
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable { PhoneTouchService.openSettings(context) }.padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.settings2_touch), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(if (touchOn) R.string.settings2_touch_on else R.string.settings2_touch_off),
-                    style = MaterialTheme.typography.bodySmall, color = if (touchOn) DC.Good else DC.Muted)
-            }
-            Icon(DcIcons.External, contentDescription = null, tint = DC.Faint, modifier = Modifier.size(18.dp))
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(DC.Divider))
         ToggleRow(stringResource(R.string.settings2_prefer), stringResource(R.string.settings2_prefer_hint), on = prefer) {

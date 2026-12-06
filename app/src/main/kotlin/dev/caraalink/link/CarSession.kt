@@ -52,7 +52,7 @@ class CarSession(
             runCatching { projection.stop() }
             return
         }
-        logger.log("mirror: showing the phone screen (touch control ${if (dev.caraalink.mirror.PhoneTouchService.instance != null) "on" else "off"})")
+        logger.log("mirror: showing the phone screen")
         aaWatchdog.removeCallbacksAndMessages(null)
         pollThread?.interrupt()
         AndroidAutoServer.cancelNeedsTap(context)
